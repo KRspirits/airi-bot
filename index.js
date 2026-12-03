@@ -264,13 +264,16 @@ async function afterCommand({ m, jid, senderJid, senderName, cmd, action, before
 // ▶️ 4. MULA
 // =========================================================================
 async function main() {
-    await db.connect();
-    await initState();
-    const r = await loadPlugins(path.join(__dirname, 'plugins'));
-    commands = r.map;
-    console.log(`[PLUGIN] ${r.plugins} plugin, ${r.count} command.`);
-    if (r.conflicts.length) console.log('[PLUGIN] Konflik alias:\n  ' + r.conflicts.join('\n  '));
-    startScheduler(() => (isConnected ? sock : null));
+    // Setiap langkah dibungkus: kalau satu gagal, bot tetap cuba sambung WhatsApp (QR tetap keluar)
+    try { await db.connect(); } catch (e) { console.error('[DB] gagal sambung:', e.message); }
+    try { await initState(); } catch (e) { console.error('[STATE] gagal muat keadaan:', e.message); }
+    try {
+        const r = await loadPlugins(path.join(__dirname, 'plugins'));
+        commands = r.map;
+        console.log(`[PLUGIN] ${r.plugins} plugin, ${r.count} command.`);
+        if (r.conflicts.length) console.log('[PLUGIN] Konflik alias:\n  ' + r.conflicts.join('\n  '));
+    } catch (e) { console.error('[PLUGIN] gagal muat plugin:', e.message); }
+    try { startScheduler(() => (isConnected ? sock : null)); } catch (e) { console.error('[SCHEDULER] gagal mula:', e.message); }
     await connect();
 }
 main().catch(err => console.error('[FATAL]', err));
