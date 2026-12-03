@@ -93,6 +93,16 @@ async function connect() {
         
         sock.ev.on('creds.update', auth.saveCreds);
 
+        // 🛟 KAWAL QR: kalau tak ada QR & tak sambung dalam 90 saat, reset sesi lama dan cuba semula
+        const kawalQR = setTimeout(() => {
+            if (isConnected || currentQR) return;
+            console.log('[QR] Tiada QR dalam 90 saat. Reset sesi lama dan cuba semula...');
+            resetAuthStorage().catch(() => {}).finally(() => { connecting = false; connect(); });
+        }, 90 * 1000);
+        sock.ev.on('connection.update', ({ connection, qr }) => {
+            if (qr || connection === 'open') clearTimeout(kawalQR);
+        });
+
         sock.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
             if (qr) { 
                 currentQR = qr; 
