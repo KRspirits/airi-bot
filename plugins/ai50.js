@@ -73,9 +73,9 @@ const MAX_INPUT = 1200;
 
 async function runAi(prompt) {
     const { hasAI, askPlain } = await import('../lib/geminiAI.js');
-    if (!hasAI) return '⚠️ AI belum aktif. Admin kena letak GEMINI_API_KEY dalam Environment.';
+    if (!hasAI) return '⚠️ Airi belum aktif. Admin kena letak GEMINI_API_KEY dalam Environment.';
     const out = await askPlain(prompt);
-    return out || '⚠️ AI tak dapat jawab sekarang. Cuba lagi sebentar lagi.';
+    return out || '⚠️ Airi tak dapat jawab sekarang. Cuba lagi sebentar lagi.';
 }
 
 export default {
@@ -84,7 +84,7 @@ export default {
     category: 'ai',
     execute: async ({ sock, m }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = text => sock.sendMessage(jid, { text }, { quoted: m });
         try {
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
@@ -101,7 +101,7 @@ export default {
             return reply(await runAi(prompt));
         } catch (e) {
             console.error('[AI50]', e.message);
-            return reply('⚠️ Ada ralat masa proses AI. Cuba lagi.');
+            return reply('⚠️ Ada ralat masa proses Airi. Cuba lagi.');
         }
     }
 };

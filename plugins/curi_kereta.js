@@ -1,3 +1,4 @@
+import { adaKenderaan } from '../lib/kenderaan.js';
 import { VEHICLES } from '../lib/gamedata.js';
 
 const cdCuri = new Map();
@@ -7,14 +8,14 @@ export default {
     alias: ['ketuk_chassis'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderId = m.key.participant || jid;
+        const senderId = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();
         const now = Date.now();
 
         // 1. KETUK NOMBOR CHASSIS (.ketuk_chassis)
         if (cmd === 'ketuk_chassis') {
-            if (!user.vehicle || !user.vehicle.is_stolen) {
+            if (!adaKenderaan(user) || !user.vehicle.is_stolen) {
                 return sock.sendMessage(jid, { text: '❌ Jentera semasa awak bukan jentera curi/panas!' }, { quoted: m });
             }
 
@@ -73,11 +74,11 @@ export default {
 
         return sock.sendMessage(jid, {
             text: `
-┌───「 🏴‍☠️ 𝗢𝗣𝗘𝗥𝗔𝗦𝗜 𝗞𝗘𝗕𝗔𝗦 𝗝𝗘𝗡𝗧𝗘𝗥𝗔: 𝗕𝗘𝗥𝗝𝗔𝗬𝗔 」
-├ 🚗 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${jenteraDapat.name}
-├ ⚡ 𝗦𝗽𝗲𝗲𝗱   : ${jenteraDapat.speed} km/h
-├ ⚠️ 𝗦𝘁𝗮𝘁𝘂𝘀  : Plat Panas (Risiko Disita LHDN/JPJ)
-└───────────────────────────
+*🏴‍☠️ 𝗢𝗣𝗘𝗥𝗔𝗦𝗜 𝗞𝗘𝗕𝗔𝗦 𝗝𝗘𝗡𝗧𝗘𝗥𝗔: 𝗕𝗘𝗥𝗝𝗔𝗬𝗔*
+• 🚗 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${jenteraDapat.name}
+• ⚡ 𝗦𝗽𝗲𝗲𝗱   : ${jenteraDapat.speed} km/h
+• ⚠️ 𝗦𝘁𝗮𝘁𝘂𝘀  : Plat Panas (Risiko Disita LHDN/JPJ)
+
 💡 *Amaran:* Ketuk no chassis guna arahan \`.ketuk_chassis\` (RM 4,500) sebelum enjin disita di sekatan jalan!
 💬 𝗔𝗶𝗿𝗶: "Amboi laju tang sebat kereta orang! Bawa lari cepat sebelum tokey dia sedar!"`
         }, { quoted: m });

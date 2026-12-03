@@ -41,23 +41,23 @@ export default {
             await db.saveUser(user);
 
             const responTepat = `
-┌───「 🎟️ 𝗞𝗘𝗗𝗔𝗜 𝗡𝗢𝗠𝗕𝗢𝗥 𝗚𝗘𝗟𝗔𝗣: 𝗧𝗘𝗣𝗔𝗧! 」
-├ 🎯 𝗧𝗲𝗸𝗮𝗮𝗻 𝗞𝗮𝘂 : [ ${formatTekaan} ]
-├ 🎲 𝗡𝗼𝗺𝗯𝗼𝗿 𝗡𝗮𝗶𝗸 : [ ${formatKeluar} ]
-├ 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻    : RM ${taruhan.toLocaleString()}
-├ 💰 𝗛𝗮𝗱𝗶𝗮𝗵 (𝘅𝟮𝟬): +RM ${hadiah.toLocaleString()}
-└───────────────────────────
+*🎟️ 𝗞𝗘𝗗𝗔𝗜 𝗡𝗢𝗠𝗕𝗢𝗥 𝗚𝗘𝗟𝗔𝗣: 𝗧𝗘𝗣𝗔𝗧!*
+• 🎯 𝗧𝗲𝗸𝗮𝗮𝗻 𝗞𝗮𝘂 : [ ${formatTekaan} ]
+• 🎲 𝗡𝗼𝗺𝗯𝗼𝗿 𝗡𝗮𝗶𝗸 : [ ${formatKeluar} ]
+• 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻    : RM ${taruhan.toLocaleString()}
+• 💰 𝗛𝗮𝗱𝗶𝗮𝗵 (𝘅𝟮𝟬): +RM ${hadiah.toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "MAMPUUSSS kena nombor ekor! Malam ni tidur atas timbunan duit la nampaknya!"`;
             return sock.sendMessage(jid, { text: responTepat }, { quoted: m });
         } else {
             await db.saveUser(user);
 
             const responSalah = `
-┌───「 🎟️ 𝗞𝗘𝗗𝗔𝗜 𝗡𝗢𝗠𝗕𝗢𝗥 𝗚𝗘𝗟𝗔𝗣: 𝗞𝗨𝗟𝗜𝗧 」
-├ 🎯 𝗧𝗲𝗸𝗮𝗮𝗻 𝗞𝗮𝘂 : [ ${formatTekaan} ]
-├ 🎲 𝗡𝗼𝗺𝗯𝗼𝗿 𝗡𝗮𝗶𝗸 : [ ${formatKeluar} ]
-├ 💸 𝗟𝗲𝗯𝘂        : -RM ${taruhan.toLocaleString()}
-└───────────────────────────
+*🎟️ 𝗞𝗘𝗗𝗔𝗜 𝗡𝗢𝗠𝗕𝗢𝗥 𝗚𝗘𝗟𝗔𝗣: 𝗞𝗨𝗟𝗜𝗧*
+• 🎯 𝗧𝗲𝗸𝗮𝗮𝗻 𝗞𝗮𝘂 : [ ${formatTekaan} ]
+• 🎲 𝗡𝗼𝗺𝗯𝗼𝗿 𝗡𝗮𝗶𝗸 : [ ${formatKeluar} ]
+• 💸 𝗟𝗲𝗯𝘂        : -RM ${taruhan.toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "Mimpi apa semalam tikam nombor tu? Jauh bebenor larinya hahahaha!"`;
             return sock.sendMessage(jid, { text: responSalah }, { quoted: m });
         }

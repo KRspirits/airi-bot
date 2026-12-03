@@ -16,11 +16,11 @@ export default {
             const start = (page - 1) * itemPerMuka;
             const paparan = VEHICLES.slice(start, start + itemPerMuka);
 
-            let katalog = `┌───「 🏎️ 𝗦𝗛𝗢𝗪𝗥𝗢𝗢𝗠 𝗠𝗘𝗚𝗔 (𝗠𝗨𝗞𝗔 𝗦𝗨𝗥𝗔𝗧 ${page}/5) 」\n├───────────────────────────\n`;
+            let katalog = `*🏎️ 𝗦𝗛𝗢𝗪𝗥𝗢𝗢𝗠 𝗠𝗘𝗚𝗔 (𝗠𝗨𝗞𝗔 𝗦𝗨𝗥𝗔𝗧 ${page}/5)*\n• ───────────────────────────\n`;
             paparan.forEach(v => {
-                katalog += `├ [${v.id}] *${v.name}*\n│   ⚡ Kelajuan: ${v.speed} km/h | 💵 RM ${v.price.toLocaleString()}\n`;
+                katalog += `• [${v.id}] *${v.name}*\n│   ⚡ Kelajuan: ${v.speed} km/h | 💵 RM ${v.price.toLocaleString()}\n`;
             });
-            katalog += `└───────────────────────────\nTaip \`.showroom [1-5]\` untuk muka surat lain.\nBeli guna: \`.beli_kenderaan [id]\``;
+            katalog += `\nTaip \`.showroom [1-5]\` untuk muka surat lain.\nBeli guna: \`.beli_kenderaan [id]\``;
 
             return sock.sendMessage(jid, { text: katalog }, { quoted: m });
         }

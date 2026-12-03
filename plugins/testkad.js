@@ -6,7 +6,7 @@ export default {
     name: 'testkad',
     execute: async ({ sock, m }) => {
         const jid = m.key.remoteJid;
-        const sender = String(m.key.participant || jid).replace(/@.*$/, '').replace(/:.*$/, '');
+        const sender = String(m.senderJid || m.key.participant || jid).replace(/@.*$/, '').replace(/:.*$/, '');
         if (!config.ownerNumbers.includes(sender)) return;
         const sampel = [
             { nama: 'Selipar Jepun Putus 🩴', rarity: 'sampah', harga: 10 },

@@ -2,11 +2,7 @@ let bossHP = 50000;
 
 export default {
     name: 'minigames',
-    alias: [
-        'bgk', 'tarik_tali', 'teka_nombor', 'kotak_beracun',
-        'tembak_botol', 'lumba_kuda', 'tikam_nombor', 'coinflip',
-        'slot', 'gacha_mlbb', 'tiktok_affiliate', 'split_bil'
-    ],
+    alias: ['tarik_tali', 'tiktok_affiliate', 'split_bil'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';

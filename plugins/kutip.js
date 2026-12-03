@@ -24,12 +24,12 @@ export async function triggerSpeedDrop(sock, targetGroup) {
 
     kutipDB[targetGroup] = { aktif: true, kod: kodRahsia, jumlah: jumlahWang };
 
-    let msg = `┌───「 🚚 𝗧𝗥𝗔𝗞 𝗦𝗘𝗞𝗨𝗥𝗜𝗧𝗜 𝗧𝗘𝗥𝗕𝗔𝗟𝗜𝗞! 」\n` +
+    let msg = `*🚚 𝗧𝗥𝗔𝗞 𝗦𝗘𝗞𝗨𝗥𝗜𝗧𝗜 𝗧𝗘𝗥𝗕𝗔𝗟𝗜𝗞!*\n` +
               `│ *Pintu belakang van keselamatan pecah di lebuh raya!*\n` +
-              `├───────────────────────────\n` +
-              `├ 💰 Wang Tercicir : RM ${jumlahWang.toLocaleString()}\n` +
-              `├ ⚡ Tindakan Pantas: Taip kod di bawah terpantas!\n` +
-              `└───────────────────────────\n\n` +
+              `• ───────────────────────────\n` +
+              `• 💰 Wang Tercicir : RM ${jumlahWang.toLocaleString()}\n` +
+              `• ⚡ Tindakan Pantas: Taip kod di bawah terpantas!\n` +
+              `\n\n` +
               `👉 Taip segera: \`.kutip ${kodRahsia}\``;
 
     await sock.sendMessage(targetGroup, { text: msg });
@@ -48,7 +48,7 @@ export default {
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;
-            const senderId = m.key.participant || jid;
+            const senderId = m.senderJid || m.key.participant || jid;
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
             const args = teks.trim().split(' ').slice(1);
             const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();

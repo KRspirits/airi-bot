@@ -1,10 +1,10 @@
 export default {
     name: 'games_pack',
-    alias: ['slot', 'bgk', 'lumba_kuda', 'gacha_mlbb', 'coinflip', 'kotak_beracun', 'tembak_botol'],
+    alias: ['bgk', 'lumba_kuda', 'gacha_mlbb', 'coinflip', 'kotak_beracun', 'tembak_botol'],
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;
-            const senderJid = m.key.participant || jid; // Hanya tag pemain yang taip arahan
+            const senderJid = m.senderJid || m.key.participant || jid; // Hanya tag pemain yang taip arahan
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
             const args = teks.trim().split(' ').slice(1);
             const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();

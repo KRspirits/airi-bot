@@ -26,9 +26,9 @@ async function inGroup(sock, jid, users) {
 
 export default {
     name: 'airi_social', priority: 10,
-    alias: ['profil', 'profile', 'me', 'top', 'papan', 'wanted', 'roast', 'siasat', 'panggil', 'ingat', 'lupa', 'dendam', 'balas', 'misi', 'buletin_cyber', 'buletin'],
+    alias: ['profil', 'me', 'top', 'papan', 'siasat', 'panggil', 'ingat', 'lupa', 'dendam', 'balas', 'buletin'],
     execute: async ({ sock, m, user, db }) => {
-        const jid = m.key.remoteJid, sender = m.key.participant || jid;
+        const jid = m.key.remoteJid, sender = m.senderJid || m.key.participant || jid;
         const p = parseCmd(extractText(m.message)); if (!p) return;
         const { cmd, args } = p, target = mentions(m)[0];
         const reply = (text, extra = {}) => sock.sendMessage(jid, { text, ...extra }, { quoted: m });

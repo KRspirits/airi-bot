@@ -14,7 +14,7 @@ export default {
     alias: ['magnet', 'upgrade_magnet', 'jual_besi', 'buka_peti'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderId = m.key.participant || jid;
+        const senderId = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const args = teks.trim().split(' ').slice(1);
         const commandUsed = teks.slice(1).trim().split(' ')[0].toLowerCase();
@@ -129,7 +129,7 @@ export default {
         await db.saveUser(user);
 
         const gambar = gambarItem(item);
-        const teksItem = `┌───「 🧲 𝗧𝗔𝗥𝗜𝗞𝗔𝗡 𝗠𝗔𝗚𝗡𝗘𝗧 」\n├ ⚙️ 𝗚𝗲𝗮𝗿  : ${MAGNET_TIERS[currentTier].name}\n├ 🎁 𝗜𝘁𝗲𝗺  : ${item.nama}\n├ 🏷️ 𝗧𝗶𝗲𝗿  : ${item.tier} · ${item.jenis}\n├ 💵 𝗡𝗶𝗹𝗮𝗶 : RM ${item.harga.toLocaleString()}\n└───────────────────────────\nTaip \`.jual_besi\` untuk jual semua item, atau \`.upgrade_magnet\`!`;
+        const teksItem = `*🧲 𝗧𝗔𝗥𝗜𝗞𝗔𝗡 𝗠𝗔𝗚𝗡𝗘𝗧*\n• ⚙️ 𝗚𝗲𝗮𝗿  : ${MAGNET_TIERS[currentTier].name}\n• 🎁 𝗜𝘁𝗲𝗺  : ${item.nama}\n• 🏷️ 𝗧𝗶𝗲𝗿  : ${item.tier} · ${item.jenis}\n• 💵 𝗡𝗶𝗹𝗮𝗶 : RM ${item.harga.toLocaleString()}\n\nTaip \`.jual_besi\` untuk jual semua item, atau \`.upgrade_magnet\`!`;
         return gambar
             ? sock.sendMessage(jid, { image: gambar, caption: teksItem }, { quoted: m })
             : sock.sendMessage(jid, { text: teksItem }, { quoted: m });

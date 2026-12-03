@@ -7,7 +7,7 @@ export default {
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;
-            const senderJid = m.key.participant || jid;
+            const senderJid = m.senderJid || m.key.participant || jid;
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
             const args = teks.trim().split(' ').slice(1);
             const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();

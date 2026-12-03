@@ -123,7 +123,7 @@ export default {
     category: 'judi',
     execute: async ({ sock, m, db }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = (text, extra = {}) => sock.sendMessage(jid, { text, ...extra }, { quoted: m });
         try {
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';

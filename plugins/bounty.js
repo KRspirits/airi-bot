@@ -27,15 +27,15 @@ export default {
             }
 
             let teksBounty = `
-┌───「 ☠️ 𝗣𝗔𝗣𝗔𝗡 𝗞𝗘𝗣𝗔𝗟𝗔 𝗕𝗨𝗥𝗢𝗡𝗔𝗡 」
+*☠️ 𝗣𝗔𝗣𝗔𝗡 𝗞𝗘𝗣𝗔𝗟𝗔 𝗕𝗨𝗥𝗢𝗡𝗔𝗡*
 │ _Tumpaskan sasaran untuk kutip hasil habuan._
-├───────────────────────────\n`;
+• ───────────────────────────\n`;
 
             wantedList.forEach((w, index) => {
-                teksBounty += `├ ${index + 1}. @${w.id.split('@')[0]}\n│   💰 Habuan: RM ${w.stats.bounty.toLocaleString()}\n`;
+                teksBounty += `• ${index + 1}. @${w.id.split('@')[0]}\n│   💰 Habuan: RM ${w.stats.bounty.toLocaleString()}\n`;
             });
 
-            teksBounty += `└───────────────────────────
+            teksBounty += `
 💬 𝗔𝗶𝗿𝗶: "Kaki-kaki hutang dan penjenayah tegar tersusun rapi kat atas tu."`;
 
             return sock.sendMessage(jid, { 
@@ -51,7 +51,7 @@ export default {
             }, { quoted: m });
         }
 
-        const senderJid = m.key.participant || jid;
+        const senderJid = m.senderJid || m.key.participant || jid;
         if (targetJid === senderJid) {
             return sock.sendMessage(jid, { text: '❌ Nak letak harga buruan atas kepala sendiri buat apa weh?!' }, { quoted: m });
         }
@@ -76,11 +76,11 @@ export default {
         await db.saveUser(targetUser);
 
         const responBountySet = `
-┌───「 🎯 𝗛𝗔𝗕𝗨𝗔𝗡 𝗕𝗨𝗥𝗨𝗔𝗡 𝗗𝗜𝗟𝗘𝗧𝗔𝗞 」
-├ 👤 𝗦𝗮𝘀𝗮𝗿𝗮𝗻 : @${targetJid.split('@')[0]}
-├ 💵 𝗧𝗮𝗺𝗯𝗮𝗵𝗮𝗻: +RM ${jumlahBounty.toLocaleString()}
-├ 💀 𝗧𝗼𝘁𝗮𝗹 𝗛𝗮𝗯𝘂𝗮𝗻: RM ${targetUser.stats.bounty.toLocaleString()}
-└───────────────────────────
+*🎯 𝗛𝗔𝗕𝗨𝗔𝗡 𝗕𝗨𝗥𝗨𝗔𝗡 𝗗𝗜𝗟𝗘𝗧𝗔𝗞*
+• 👤 𝗦𝗮𝘀𝗮𝗿𝗮𝗻 : @${targetJid.split('@')[0]}
+• 💵 𝗧𝗮𝗺𝗯𝗮𝗵𝗮𝗻: +RM ${jumlahBounty.toLocaleString()}
+• 💀 𝗧𝗼𝘁𝗮𝗹 𝗛𝗮𝗯𝘂𝗮𝗻: RM ${targetUser.stats.bounty.toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "Uish ada orang kena target! Jaga-jaga jalan malam, silap haribulan kena tapau."`;
 
         return sock.sendMessage(jid, { 

@@ -7,7 +7,7 @@ export default {
     alias: [], // dikendalikan oleh plugins/veto.js
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderJid = m.key.participant || jid;
+        const senderJid = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const args = teks.trim().split(' ').slice(1);
         const commandUsed = teks.slice(1).trim().split(' ')[0].toLowerCase();
@@ -79,7 +79,7 @@ export default {
         if (commandUsed === 'syscheck') {
             const memUsed = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2);
             return sock.sendMessage(jid, {
-                text: `⚙️ *DIAGNOSTIK PELAYAN AIRI*\n├ Status: Online 24/7\n├ Penggunaan RAM: ${memUsed} MB\n└ Pangkalan Data: MongoDB Atlas Bersambung`
+                text: `⚙️ *DIAGNOSTIK PELAYAN AIRI*\n• Status: Online 24/7\n• Penggunaan RAM: ${memUsed} MB\n└ Pangkalan Data: MongoDB Atlas Bersambung`
             }, { quoted: m });
         }
     }

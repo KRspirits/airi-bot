@@ -64,7 +64,7 @@ export default {
     category: 'mod',
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = (text) => sock.sendMessage(jid, { text }, { quoted: m });
         try {
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || m.message?.imageMessage?.caption || '';

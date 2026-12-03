@@ -1,3 +1,4 @@
+import { adaKenderaan } from '../lib/kenderaan.js';
 const cooldownLumba = new Map();
 
 export default {
@@ -14,7 +15,7 @@ export default {
         }
 
         // Semak jentera
-        if (!user.vehicle || user.vehicle.speed <= 10) {
+        if (!adaKenderaan(user) || user.vehicle.speed <= 10) {
             return sock.sendMessage(jid, { 
                 text: '❌ Awak nak lumba lari kaki ayam ke? Pergi beli jentera kat `.showroom` dulu!' 
             }, { quoted: m });
@@ -83,12 +84,12 @@ export default {
             await db.saveUser(user);
 
             const responPolis = `
-┌───「 🚨 𝗢𝗣𝗦 𝗦𝗔𝗠𝗦𝗘𝗡𝗚 𝗝𝗔𝗟𝗔𝗡𝗔𝗡: 𝗞𝗔𝗡𝗧𝗢𝗜 」
-├ 📍 𝗧𝗿𝗲𝗸   : ${trek.nama}
-├ 🚔 𝗦𝗲𝗿𝗯𝘂𝗮𝗻 : JPJ & Polis Trafik dah pasang roadblock kedua-dua hala!
-├ 💸 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : -RM ${taruhan.toLocaleString()} (Hangus)
-├ ⏳ 𝗛𝘂𝗸𝘂𝗺𝗮𝗻 : 4 Minit Lokap
-└───────────────────────────
+*🚨 𝗢𝗣𝗦 𝗦𝗔𝗠𝗦𝗘𝗡𝗚 𝗝𝗔𝗟𝗔𝗡𝗔𝗡: 𝗞𝗔𝗡𝗧𝗢𝗜*
+• 📍 𝗧𝗿𝗲𝗸   : ${trek.nama}
+• 🚔 𝗦𝗲𝗿𝗯𝘂𝗮𝗻 : JPJ & Polis Trafik dah pasang roadblock kedua-dua hala!
+• 💸 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : -RM ${taruhan.toLocaleString()} (Hangus)
+• ⏳ 𝗛𝘂𝗸𝘂𝗺𝗮𝗻 : 4 Minit Lokap
+
 💬 𝗔𝗶𝗿𝗶: "Hahaha tengah syok layan corner terus kena tahan abang JPJ. Padan muka!"`;
             return sock.sendMessage(jid, { text: responPolis }, { quoted: m });
         }
@@ -99,13 +100,13 @@ export default {
             await db.saveUser(user);
 
             const responMenang = `
-┌───「 🏁 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 𝗟𝗨𝗠𝗕𝗔: 𝗝𝗨𝗔𝗥𝗔! 」
-├ 📍 𝗧𝗿𝗲𝗸    : ${trek.nama}
-├ 🚘 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${user.vehicle.name} (${totalKelajuan} Km/j)
-├ 🆚 𝗠𝘂𝘀𝘂𝗵   : ${trek.musuh} (${musuhKelajuan} Km/j)
-├ 💵 𝗛𝗮𝘀𝗶𝗹   : +RM ${trek.ganjaran.toLocaleString()}
-├ 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${trek.ceritaMenang}
-└───────────────────────────
+*🏁 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 𝗟𝗨𝗠𝗕𝗔: 𝗝𝗨𝗔𝗥𝗔!*
+• 📍 𝗧𝗿𝗲𝗸    : ${trek.nama}
+• 🚘 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${user.vehicle.name} (${totalKelajuan} Km/j)
+• 🆚 𝗠𝘂𝘀𝘂𝗵   : ${trek.musuh} (${musuhKelajuan} Km/j)
+• 💵 𝗛𝗮𝘀𝗶𝗹   : +RM ${trek.ganjaran.toLocaleString()}
+• 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${trek.ceritaMenang}
+
 💬 𝗔𝗶𝗿𝗶: "Fuh padu jentera awak harini! Dah boleh buka bengkel sendiri nampak gaya."`;
             return sock.sendMessage(jid, { text: responMenang }, { quoted: m });
         } else {
@@ -113,13 +114,13 @@ export default {
             await db.saveUser(user);
 
             const responKalah = `
-┌───「 💨 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 𝗟𝗨𝗠𝗕𝗔: 𝗧𝗘𝗪𝗔𝗦 」
-├ 📍 𝗧𝗿𝗲𝗸    : ${trek.nama}
-├ 🚘 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${user.vehicle.name} (${totalKelajuan} Km/j)
-├ 🆚 𝗠𝘂𝘀𝘂𝗵   : ${trek.musuh} (${musuhKelajuan} Km/j)
-├ 💸 𝗟𝗲𝗯𝘂    : -RM ${taruhan.toLocaleString()}
-├ 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${trek.ceritaKalah}
-└───────────────────────────
+*💨 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 𝗟𝗨𝗠𝗕𝗔: 𝗧𝗘𝗪𝗔𝗦*
+• 📍 𝗧𝗿𝗲𝗸    : ${trek.nama}
+• 🚘 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${user.vehicle.name} (${totalKelajuan} Km/j)
+• 🆚 𝗠𝘂𝘀𝘂𝗵   : ${trek.musuh} (${musuhKelajuan} Km/j)
+• 💸 𝗟𝗲𝗯𝘂    : -RM ${taruhan.toLocaleString()}
+• 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${trek.ceritaKalah}
+
 💬 𝗔𝗶𝗿𝗶: "Kena tapau dengan musuh ke tu? Pergi upgrade jentera dulu la bro!"`;
             return sock.sendMessage(jid, { text: responKalah }, { quoted: m });
         }

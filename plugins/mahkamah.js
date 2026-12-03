@@ -6,7 +6,7 @@ export default {
     alias: ['undi_hukum', 'bicarakan'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderId = m.key.participant || jid;
+        const senderId = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const args = teks.trim().split(' ').slice(1);
         const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();
@@ -35,11 +35,11 @@ export default {
 
             return sock.sendMessage(jid, {
                 text: `
-┌───「 ⚖️ 𝗠𝗔𝗛𝗞𝗔𝗠𝗔𝗛 𝗧𝗜𝗡𝗚𝗚𝗜: 𝗜𝗞𝗔𝗧 𝗝𝗔𝗠𝗜𝗡 」
-├ 🕊️ 𝗕𝗮𝗻𝗱𝘂𝗮𝗻 : @${targetJid.split('@')[0]}
-├ 🤝 𝗣𝗲𝗻𝗷𝗮𝗺𝗶𝗻 : @${senderId.split('@')[0]}
-├ 💵 𝗨𝗽𝗮𝗵     : RM ${yuranJamin.toLocaleString()} Diterima
-└───────────────────────────
+*⚖️ 𝗠𝗔𝗛𝗞𝗔𝗠𝗔𝗛 𝗧𝗜𝗡𝗚𝗚𝗜: 𝗜𝗞𝗔𝗧 𝗝𝗔𝗠𝗜𝗡*
+• 🕊️ 𝗕𝗮𝗻𝗱𝘂𝗮𝗻 : @${targetJid.split('@')[0]}
+• 🤝 𝗣𝗲𝗻𝗷𝗮𝗺𝗶𝗻 : @${senderId.split('@')[0]}
+• 💵 𝗨𝗽𝗮𝗵     : RM ${yuranJamin.toLocaleString()} Diterima
+
 Pintu sel dibuka serta-merta! Tanda setia kawan sejati.
 💬 𝗔𝗶𝗿𝗶: "Untung ada kawan kaya tolong bayar jamin, jangan lepas ni buat hal lagi!"`,
                 mentions: [targetJid, senderId]

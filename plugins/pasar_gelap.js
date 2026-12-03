@@ -1,6 +1,6 @@
 export default {
-    name: 'pasar_gelap',
-    alias: ['bm', 'blackmarket', 'beli_telur', 'tetas_telur'],
+    name: 'pasar_gelap_pl',
+    alias: ['blackmarket'],
     execute: async ({ sock, m, args, user, db }) => {
         const jid = m.key.remoteJid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
@@ -35,7 +35,7 @@ export default {
 
             const pets = [
                 { name: "Doberman Bionik", tier: "B", shield: 20 },
-                { name: "AI Sentry Dron", tier: "A", shield: 40 },
+                { name: "Airi Sentry Dron", tier: "A", shield: 40 },
                 { name: "Serigala Siber Alpha", tier: "S", shield: 60 },
                 { name: "Naga Kripto Mythic", tier: "Mythic", shield: 90 }
             ];
@@ -63,11 +63,11 @@ export default {
         };
 
         if (!args[0]) {
-            let menu = `┌───「 🕳️ 𝗣𝗔𝗦𝗔𝗥 𝗚𝗘𝗟𝗔𝗣 (𝗪𝗔𝗞𝗧𝗨 𝗢𝗣𝗘𝗥𝗔𝗦𝗜: 𝟭𝟮𝗔𝗠 - 𝟳𝗔𝗠) 」\n├───────────────────────────\n`;
+            let menu = `*🕳️ 𝗣𝗔𝗦𝗔𝗥 𝗚𝗘𝗟𝗔𝗣 (𝗪𝗔𝗞𝗧𝗨 𝗢𝗣𝗘𝗥𝗔𝗦𝗜: 𝟭𝟮𝗔𝗠 - 𝟳𝗔𝗠)*\n• ───────────────────────────\n`;
             for (const [id, itm] of Object.entries(items)) {
-                menu += `├ [${id}] *${itm.name}*\n│   💵 RM ${itm.price.toLocaleString()} — ${itm.desc}\n`;
+                menu += `• [${id}] *${itm.name}*\n│   💵 RM ${itm.price.toLocaleString()} — ${itm.desc}\n`;
             }
-            menu += `└───────────────────────────\nBeli guna: \`.bm [nombor]\` atau \`.beli_telur\``;
+            menu += `\nBeli guna: \`.bm [nombor]\` atau \`.beli_telur\``;
             return sock.sendMessage(jid, { text: menu }, { quoted: m });
         }
 

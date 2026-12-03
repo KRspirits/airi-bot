@@ -27,6 +27,17 @@ export const PREMIUM_LOOT = [
 ];
 
 export const AUCTION_LOOT_POOL = [
+    // --- PERALATAN PANCING (boleh dipasang terus dengan .item guna [id]) ---
+    { name: "Joran Buluh Terpakai 🎣", value: 40000, type: "untung", kind: "gear", ref: { kat: "rod", id: "1" }, desc: "Joran lama, tali masih kuat." },
+    { name: "Joran Karbon Lelong 🎣", value: 300000, type: "untung", kind: "gear", ref: { kat: "rod", id: "2" }, desc: "Karbon ringan, sesuai untuk ikan sederhana." },
+    { name: "Reel Kayu Antik ⚙️", value: 90000, type: "untung", kind: "gear", ref: { kat: "reel", id: "1" }, desc: "Reel kayu klasik, gegelung masih licin." },
+    { name: "Reel Aluminium Terpakai ⚙️", value: 700000, type: "untung", kind: "gear", ref: { kat: "reel", id: "2" }, desc: "Aluminium kukuh, sedikit calar." },
+    { name: "Umpan Cacing Beku 🪱", value: 15000, type: "untung", kind: "gear", ref: { kat: "umpan", id: "2" }, desc: "Umpan beku, 10 kali guna." },
+    { name: "Umpan Udang Kering 🦐", value: 60000, type: "untung", kind: "gear", ref: { kat: "umpan", id: "3" }, desc: "Udang kering dalam bekas, 10 kali guna." },
+    { name: "Jala Nilon Koyak 🕸️", value: 1200000, type: "untung", kind: "gear", ref: { kat: "jala", id: "1" }, desc: "Jala lama, ada lubang kecil." },
+    { name: "Jala Berantai Terpakai 🕸️", value: 6000000, type: "untung", kind: "gear", ref: { kat: "jala", id: "2" }, desc: "Berantai besi, masih boleh guna." },
+    { name: "Balang Kaca Lusuh 🫙", value: 40000, type: "untung", kind: "gear", ref: { kat: "akuarium", id: "1" }, desc: "Balang kaca kecil, sedikit kabus." },
+    { name: "Akuarium Premium Terpakai 🐠", value: 1000000, type: "untung", kind: "gear", ref: { kat: "akuarium", id: "3" }, desc: "Akuarium besar, pam masih berfungsi." },
     // --- 35 BARANG FIZIKAL & TUNAI TINGGI (UNTUNG) ---
     { name: "Peti Jongkong Emas 999 Padu (10KG) 🪙", value: 3500000, type: "untung", desc: "Emas tulen berkilau yang sangat berat!" },
     { name: "Kunci Lamborghini Huracan EVO V10 🏎️", value: 1600000, type: "untung", desc: "Supercar idaman siap geran rasmi!" },
@@ -163,14 +174,14 @@ export async function triggerRandomAuction(sock, chatId) {
     };
 
     const notis = `
-┌───「 📦 ${cfg.nama} 」
+*📦 ${cfg.nama}*
 │ _${cfg.cerita}_
-├───────────────────────────
-├ 💵 Harga Tapak   : RM ${tapak.toLocaleString()}
-├ 📈 Kenaikan min  : RM ${cfg.step.toLocaleString()}
-├ 👤 Pembida Teratas: Tiada
-├ ⏳ Tempoh        : 60 Saat Sahaja!
-└───────────────────────────
+• ───────────────────────────
+• 💵 Harga Tapak   : RM ${tapak.toLocaleString()}
+• 📈 Kenaikan min  : RM ${cfg.step.toLocaleString()}
+• 👤 Pembida Teratas: Tiada
+• ⏳ Tempoh        : 60 Saat Sahaja!
+
 ⚠️ Isi boleh jadi barang berharga, tunai, atau sampah. Nasib-nasib!
 👉 Taip: \`.bida [jumlah_rm]\` untuk membida. Pemula pun boleh join!`;
 
@@ -220,15 +231,15 @@ export async function triggerRandomAuction(sock, chatId) {
             : "HAHAHAHA KENA SCAM! Bida ratus ribu last-last dalam kontena cuma ada sampah fizikal!";
 
         const teksMenang = `
-┌───「 🏆 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 𝗟𝗘𝗟𝗢𝗡𝗚𝗔𝗡 𝗞𝗢𝗡𝗧𝗘𝗡𝗔 」
-├ 👤 𝗣𝗲𝗺𝗲𝗻𝗮𝗻𝗴 : @${lelong.highestBidder.split('@')[0]}
-├ 💸 𝗛𝗮𝗿𝗴𝗮 𝗕𝗶𝗱𝗮 : RM ${lelong.currentBid.toLocaleString()}
-├ 📊 𝗕𝗲𝗿𝘀𝗶𝗵    : RM ${(hasilLoot.value - lelong.currentBid).toLocaleString()}
-├───────────────────────────
-├ 📦 𝗜𝘀𝗶 𝗞𝗼𝗻𝘁𝗲𝗻𝗮: *${hasilLoot.name}*
-├ 💵 𝗡𝗶𝗹𝗮𝗶 𝗦𝗲𝗯𝗲𝗻𝗮𝗿: RM ${hasilLoot.value.toLocaleString()}
-├ 📝 𝗞𝗲𝘁𝗲𝗿𝗮𝗻𝗴𝗮𝗻 : ${hasilLoot.desc}
-└───────────────────────────
+*🏆 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 𝗟𝗘𝗟𝗢𝗡𝗚𝗔𝗡 𝗞𝗢𝗡𝗧𝗘𝗡𝗔*
+• 👤 𝗣𝗲𝗺𝗲𝗻𝗮𝗻𝗴 : @${lelong.highestBidder.split('@')[0]}
+• 💸 𝗛𝗮𝗿𝗴𝗮 𝗕𝗶𝗱𝗮 : RM ${lelong.currentBid.toLocaleString()}
+• 📊 𝗕𝗲𝗿𝘀𝗶𝗵    : RM ${(hasilLoot.value - lelong.currentBid).toLocaleString()}
+• ───────────────────────────
+• 📦 𝗜𝘀𝗶 𝗞𝗼𝗻𝘁𝗲𝗻𝗮: *${hasilLoot.name}*
+• 💵 𝗡𝗶𝗹𝗮𝗶 𝗦𝗲𝗯𝗲𝗻𝗮𝗿: RM ${hasilLoot.value.toLocaleString()}
+• 📝 𝗞𝗲𝘁𝗲𝗿𝗮𝗻𝗴𝗮𝗻 : ${hasilLoot.desc}
+
 💬 𝗔𝗶𝗿𝗶: "${roaster}"`;
 
         await sock.sendMessage(chatId, { text: teksMenang, mentions: [lelong.highestBidder] });
@@ -243,7 +254,7 @@ export default {
     name: 'bida',
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderJid = m.key.participant || jid;
+        const senderJid = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const args = teks.trim().split(' ').slice(1);
         

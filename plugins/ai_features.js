@@ -17,7 +17,7 @@ export default {
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;
-            const senderJid = m.key.participant || jid;
+            const senderJid = m.senderJid || m.key.participant || jid;
             const cleanSender = String(senderJid).replace(/[^0-9]/g, '');
             
             // PENTING: Tangkap caption gambar/video sekali supaya bot tak palau
@@ -165,7 +165,7 @@ export default {
                 user.wallet = (user.wallet || 0) + hargaTaksiran;
                 await db.saveUser(user);
 
-                const resMsg = `┌───「 🏪 𝗣𝗔𝗝𝗔𝗞 𝗚𝗔𝗗𝗔𝗜 𝗔𝗜𝗥𝗜 」\n├ 📦 𝗕𝗮𝗿𝗮𝗻𝗴   : ${namaBarang}\n├ 🔍 𝗞𝗼𝗻𝗱𝗶𝘀𝗶  : ${ceritaUlasan}\n├ 💵 𝗧𝗮𝘄𝗮𝗿𝗮𝗻 : RM ${hargaTaksiran.toLocaleString()}\n└───────────────────────────\n💬 𝗔𝗶𝗿𝗶: "Duit tunai RM ${hargaTaksiran.toLocaleString()} dah masuk poket. Jangan guna buat judi pula!"`.trim();
+                const resMsg = `*🏪 𝗣𝗔𝗝𝗔𝗞 𝗚𝗔𝗗𝗔𝗜 𝗔𝗜𝗥𝗜*\n• 📦 𝗕𝗮𝗿𝗮𝗻𝗴   : ${namaBarang}\n• 🔍 𝗞𝗼𝗻𝗱𝗶𝘀𝗶  : ${ceritaUlasan}\n• 💵 𝗧𝗮𝘄𝗮𝗿𝗮𝗻 : RM ${hargaTaksiran.toLocaleString()}\n\n💬 𝗔𝗶𝗿𝗶: "Duit tunai RM ${hargaTaksiran.toLocaleString()} dah masuk poket. Jangan guna buat judi pula!"`.trim();
                 return sock.sendMessage(jid, { text: resMsg }, { quoted: m });
             }
 

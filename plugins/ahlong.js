@@ -40,10 +40,10 @@ export default {
             await db.saveUser(user);
 
             const responBayar = `
-┌───「 📋 𝗣𝗘𝗠𝗕𝗔𝗬𝗔𝗥𝗔𝗡 𝗛𝗨𝗧𝗔𝗡𝗚: 𝗦𝗘𝗟𝗘𝗦𝗔𝗜 」
-├ 💵 𝗕𝗮𝘆𝗮𝗿     : RM ${bayar.toLocaleString()}
-├ 💳 𝗕𝗮𝗸𝗶 𝗛𝘂𝘁𝗮𝗻𝗴: RM ${(user.loan.amount).toLocaleString()}
-└───────────────────────────
+*📋 𝗣𝗘𝗠𝗕𝗔𝗬𝗔𝗥𝗔𝗡 𝗛𝗨𝗧𝗔𝗡𝗚: 𝗦𝗘𝗟𝗘𝗦𝗔𝗜*
+• 💵 𝗕𝗮𝘆𝗮𝗿     : RM ${bayar.toLocaleString()}
+• 💳 𝗕𝗮𝗸𝗶 𝗛𝘂𝘁𝗮𝗻𝗴: RM ${(user.loan.amount).toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "Bagus, pandai pinjam pandai bayar! Selamat pintu rumah awak daripada cat merah harini."`;
 
             return sock.sendMessage(jid, { text: responBayar }, { quoted: m });
@@ -61,11 +61,11 @@ export default {
 
         if (!amaunPinjam || isNaN(amaunPinjam) || amaunPinjam <= 0) {
             return sock.sendMessage(jid, { 
-                text: `┌───「 🦈 𝗣𝗜𝗡𝗝𝗔𝗠𝗔𝗡 𝗦𝗘𝗚𝗘𝗥𝗔 𝗔𝗛 𝗟𝗢𝗡𝗚 」
+                text: `*🦈 𝗣𝗜𝗡𝗝𝗔𝗠𝗔𝗡 𝗦𝗘𝗚𝗘𝗥𝗔 𝗔𝗛 𝗟𝗢𝗡𝗚*
 │ _Faedah 30% | Tempoh bayaran 1 jam_
-├ Masukkan amaun: \`.hutang_ahlong [jumlah]\`
-├ Had Maksimum : RM ${HAD_MAKSIMUM.toLocaleString()}
-└───────────────────────────
+• Masukkan amaun: \`.hutang_ahlong [jumlah]\`
+• Had Maksimum : RM ${HAD_MAKSIMUM.toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "Jangan buat pasal bro, bunga Ah Long ni kalah ceti haram!"` 
             }, { quoted: m });
         }
@@ -86,12 +86,12 @@ export default {
         await db.saveUser(user);
 
         const responPinjam = `
-┌───「 🦈 𝗣𝗜𝗡𝗝𝗔𝗠𝗔𝗡 𝗗𝗜𝗟𝗨𝗟𝗨𝗦𝗞𝗔𝗡 」
-├ 💵 𝗧𝘂𝗻𝗮𝗶 𝗗𝗶𝘁𝗲𝗿𝗶𝗺𝗮 : +RM ${amaunPinjam.toLocaleString()}
-├ 📈 𝗙𝗮𝗲𝗱𝗮𝗵 (𝟯𝟬%)  : RM ${faedah.toLocaleString()}
-├ 🧾 𝗧𝗼𝘁𝗮𝗹 𝗛𝘂𝘁𝗮𝗻𝗴  : RM ${totalKenaBayar.toLocaleString()}
-├ ⏳ 𝗧𝗲𝗺𝗽𝗼𝗵 𝗕𝗮𝘆𝗮𝗿 : 1 Jam
-└───────────────────────────
+*🦈 𝗣𝗜𝗡𝗝𝗔𝗠𝗔𝗡 𝗗𝗜𝗟𝗨𝗟𝗨𝗦𝗞𝗔𝗡*
+• 💵 𝗧𝘂𝗻𝗮𝗶 𝗗𝗶𝘁𝗲𝗿𝗶𝗺𝗮 : +RM ${amaunPinjam.toLocaleString()}
+• 📈 𝗙𝗮𝗲𝗱𝗮𝗵 (𝟯𝟬%)  : RM ${faedah.toLocaleString()}
+• 🧾 𝗧𝗼𝘁𝗮𝗹 𝗛𝘂𝘁𝗮𝗻𝗴  : RM ${totalKenaBayar.toLocaleString()}
+• ⏳ 𝗧𝗲𝗺𝗽𝗼𝗵 𝗕𝗮𝘆𝗮𝗿 : 1 Jam
+
 Guna \`.bayar_ahlong [jumlah]\` sebelum rumah kena simbah cat!
 💬 𝗔𝗶𝗿𝗶: "Duit masuk poket senyum lebar, masa nak bayar balik jangan pura-pura lupa pulak."`;
 

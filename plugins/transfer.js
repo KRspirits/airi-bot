@@ -9,7 +9,7 @@ export default {
     category: 'ekonomi',
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const pengirimJid = m.key.participant || jid;
+        const pengirimJid = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const targetJid = await sasaranJid(sock, m);
         const nombor = parseInt(teks.trim().split(/\s+/).find(x => /^\d+$/.test(x)), 10);

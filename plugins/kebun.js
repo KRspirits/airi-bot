@@ -131,12 +131,12 @@ export default {
             }
             return sock.sendMessage(jid, {
                 text: `
-┌───「 🌾 𝗛𝗔𝗦𝗜𝗟 𝗧𝗨𝗔𝗜𝗔𝗡 𝗞𝗘𝗕𝗨𝗡 」
-├ 📦 𝗧𝗮𝗻𝗮𝗺𝗮𝗻 : ${info.name}
-├ 🌿 𝗩𝗮𝗿𝗶𝗲𝘁𝗶 : ${varietiPilih.nama} (${varietiPilih.nadir})
-├ 🏷️ 𝗚𝗿𝗲𝗱 : ${gred.nama} (x${gred.darab})
-├ 💵 𝗣𝘂𝗹𝗮𝗻𝗴𝗮𝗻 : +RM ${untung.toLocaleString()} Masuk Poket!
-└───────────────────────────
+*🌾 𝗛𝗔𝗦𝗜𝗟 𝗧𝗨𝗔𝗜𝗔𝗡 𝗞𝗘𝗕𝗨𝗡*
+• 📦 𝗧𝗮𝗻𝗮𝗺𝗮𝗻 : ${info.name}
+• 🌿 𝗩𝗮𝗿𝗶𝗲𝘁𝗶 : ${varietiPilih.nama} (${varietiPilih.nadir})
+• 🏷️ 𝗚𝗿𝗲𝗱 : ${gred.nama} (x${gred.darab})
+• 💵 𝗣𝘂𝗹𝗮𝗻𝗴𝗮𝗻 : +RM ${untung.toLocaleString()} Masuk Poket!
+
 💬 𝗔𝗶𝗿𝗶: "Subur betul tanaman awak! Dapat duit bersih hasil tanah."`
             }, { quoted: m });
         }

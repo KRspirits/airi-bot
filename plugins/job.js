@@ -40,7 +40,7 @@ export default {
     category: 'kerja',
     execute: async ({ sock, m, user, db, args = [] }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = t => sock.sendMessage(jid, { text: t }, { quoted: m });
         user.stats = user.stats || {};
         const kerjaRider = await store.get('kerja', 'pekerja', {});
@@ -64,7 +64,7 @@ export default {
             const kerjaKad = pilihan || Object.keys(RIDER).find(r => diri.jenis === r) || KERJA.find(k => user.stats[`kad_${k.id}`])?.id;
             if (!kerjaKad) return reply('Belum ada kad pekerja. Cuba `.job grab` atau `.job runcit` dulu.');
             const jawatan = RIDER[kerjaKad]?.nama || KERJA.find(k => k.id === kerjaKad)?.nama || kerjaKad;
-            if (!user.stats[`kad_${kerjaKad}`]) return reply(`Kau belum ada kad untuk ${jawatan}. Mula kerja dulu.`);
+            if (!user.stats[`kad_${kerjaKad}`]) return reply(`Awak belum ada kad untuk ${jawatan}. Mula kerja dulu.`);
             const img = await kadPekerja({ nama: user.name || sender.split('@')[0], jawatan, userId: sender, kerjaId: kerjaKad, tahap: 1 });
             return sock.sendMessage(jid, { image: img, caption: `🪪 ${jawatan}` }, { quoted: m });
         }
@@ -76,14 +76,14 @@ export default {
             if (!hasApp(user, r.app)) return reply(`📲 Pasang *${APPS[r.app].nama}* dulu: \`.app pasang ${r.app}\``);
             const vehicle = await syaratGagal({ syarat: 'kereta' }, user);
             if (vehicle) return reply(`🚗 ${vehicle}`);
-            if (diri.jenis === id) return reply(`🛵 Kau dah rider *${r.nama}*. Taip \`.${id}\` untuk tengok order.`);
+            if (diri.jenis === id) return reply(`🛵 Awak dah rider *${r.nama}*. Taip \`.${id}\` untuk tengok order.`);
             diri.jenis = id;
             kerjaRider[sender] = diri;
             await store.set('kerja', 'pekerja', kerjaRider);
             const kad = await keKad(sock, jid, m, user, id, r.nama, sender);
             await db.saveUser(user);
             if (kad) await sock.sendMessage(jid, { image: kad, caption: `🪪 Kad pekerja baharu: ${r.nama}` }, { quoted: m });
-            return reply(`✅ Kau dah jadi *${r.nama}*.\nTaip \`.${id}\` untuk tengok order.`);
+            return reply(`✅ Awak dah jadi *${r.nama}*.\nTaip \`.${id}\` untuk tengok order.`);
         }
 
         // kerja biasa (termasuk kurier)

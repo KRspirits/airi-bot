@@ -39,10 +39,10 @@ const SEKSYEN = (ws) => [
         ['.kupon', 'Kupon kad'],
         ['.roda', 'Roda bertuah'],
         ['.dadu', 'Dadu'] ] },
-    { tajuk: '📲 Sosial & AI', warna: '#f472b6', baris: [
+    { tajuk: '📲 Sosial & Airi', warna: '#f472b6', baris: [
         ['.feed', 'Suapan sosial'],
         ['.tiktok', 'Profil TikTok'],
-        ['.tanya [soalan]', 'Tanya AI Airi'] ] },
+        ['.tanya [soalan]', 'Tanya Airi'] ] },
 ];
 
 export default {
@@ -61,7 +61,7 @@ export default {
             const teks = zon.map(z => `*${z.num}. ${z.title}*\n` + z.items.map(it => { const nama = it.split(' ')[0].replace('.', ''); const perlu = LEVEL_REQUIRED[nama]; return perlu && level < perlu ? `${it} 🔒 (level ${perlu})` : it; }).join('\n')).join('\n\n');
             return sock.sendMessage(jid, { text: `📜 *MENU PENUH* halaman ${n}/${halamanPenuh}\n\n${teks}\n\nHalaman seterusnya: \`.menu penuh ${n < halamanPenuh ? n + 1 : 1}\`` }, { quoted: m });
         }
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const nama = user?.name || sender.split('@')[0];
         const tunai = Number(user?.wallet || 0).toLocaleString('en-US');
         const bank = Number(user?.bank || 0).toLocaleString('en-US');

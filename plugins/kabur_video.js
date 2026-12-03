@@ -63,7 +63,7 @@ export default {
     category: 'media',
     execute: async ({ sock, m }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = text => sock.sendMessage(jid, { text }, { quoted: m });
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || m.message?.videoMessage?.caption || '';
         const cmd = teks.trim().split(/\s+/)[0].slice(1).toLowerCase();

@@ -2,9 +2,7 @@ import { sasaranJid } from '../lib/target.js';
 import { resolveJid } from '../lib/lidmap.js';
 export default {
     name: 'eco_pack',
-    alias: [
-        'beli_emas', 'jual_emas', 'beli_btc', 'jual_btc'
-    ],
+    alias: [],
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;

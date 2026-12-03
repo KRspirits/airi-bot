@@ -127,7 +127,7 @@ export default {
     category: 'pencapaian',
     execute: async ({ sock, m, db, args = [] }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = text => sock.sendMessage(jid, { text }, { quoted: m });
         try {
             const user = await db.getUser(sender);

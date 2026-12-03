@@ -17,7 +17,7 @@ export default {
     category: 'sosial',
     execute: async ({ sock, m, user, db, args = [] }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = t => sock.sendMessage(jid, { text: t }, { quoted: m });
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || m.message?.imageMessage?.caption || '';
         const bahagian = teks.trim().split(/\s+/);

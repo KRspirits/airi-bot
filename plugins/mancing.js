@@ -1,3 +1,4 @@
+import { catatSejarah } from '../lib/sejarahikan.js';
 import { renderAkuarium } from '../lib/akuariumcard.js';
 import { KEDAI, KEDAI_LV } from '../lib/kedaidata.js';
 import { renderKedai } from '../lib/kedaicard.js';
@@ -218,7 +219,7 @@ export const IKAN_FOSSIL = [
     { nama: 'Ikan Trilobit Purba', harga: 50000000, buff: 'Tiada' }, { nama: 'Ikan Ammonit Batu', harga: 51020000, buff: 'Tiada' },
     { nama: 'Ikan Coelacanth Lama', harga: 52040000, buff: 'Tiada' }, { nama: 'Ikan Zirah Purba', harga: 53060000, buff: 'Tiada' },
     { nama: 'Ikan Hiu Purba Berduri', harga: 54080000, buff: 'Tiada' }, { nama: 'Ikan Bersisik Batu Kapur', harga: 55100000, buff: 'Tiada' },
-    { nama: 'Ikan Tulang Fosil', harga: 56120000, buff: 'Tiada' }, { nama: 'Ketam Purba Berbatu', harga: 57140000, buff: 'Tiada' },
+    { nama: 'Ikan Tulang Fosil', harga: 5660000, buff: 'Tiada' }, { nama: 'Ketam Purba Berbatu', harga: 57140000, buff: 'Tiada' },
     { nama: 'Udang Purba Fosil', harga: 58160000, buff: 'Tiada' }, { nama: 'Ikan Kura Purba Bersisik', harga: 59180000, buff: 'Tiada' },
     { nama: 'Ikan Gigi Pedang Purba', harga: 60200000, buff: 'Tiada' }, { nama: 'Ikan Pari Batu Lama', harga: 61220000, buff: 'Tiada' },
     { nama: 'Ikan Sisik Amber', harga: 62240000, buff: 'Tiada' }, { nama: 'Ikan Resin Purba', harga: 63270000, buff: 'Tiada' },
@@ -248,7 +249,7 @@ export default {
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;
-            const senderId = m.key.participant || jid;
+            const senderId = m.senderJid || m.key.participant || jid;
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
             const args = teks.trim().split(' ').slice(1);
             const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();
@@ -357,6 +358,7 @@ export default {
                 (pData.dex ||= {})[ikanDapat.nama] = true;
                 beriXp(user, rarity === 'fossil' ? 150 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
                 pData.tong_ikan.push(ikanDapat);
+                catatSejarah(pData, ikanDapat, rarity);
                 try {
                     user.stats = user.stats || {}; user.stats.fish_caught = (user.stats.fish_caught || 0) + 1;
                     await db.saveUser(user);
@@ -372,6 +374,7 @@ export default {
                 let displayBuff = '';
 
 let caption = `🎣 *TANGKAPAN JORAN*\n\n🐟 *${ikanDapat.nama}*\n💵 Nilai: RM ${ikanDapat.harga.toLocaleString()}${displayBuff}\n\n🎣 Sisa Umpan (${pData.umpan.nama || 'Tiada'}): ${pData.umpan.qty}x`;
+if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] untuk jual, .akuarium untuk simpan, .album untuk koleksi, .history_ikan untuk lihat sejarah.';
                 try {
                     const img = renderCatchCard({ nama: ikanDapat.nama, rarity, harga: ikanDapat.harga, saiz: 1 + (pData.reel.buff_saiz || 0), owner: user?.name || 'Warga Gelap', arahan: 'SIMPAN: .ikan  |  .akuarium [no]     JUAL: .jual_ikan' });
                     const tag = rarity === 'mitos' ? `🚨🚨 *BERITA UTAMA!* @${senderId.split('@')[0]} tangkap *${ikanDapat.nama}*! 🚨🚨\n\n` : '';
@@ -384,9 +387,9 @@ let caption = `🎣 *TANGKAPAN JORAN*\n\n🐟 *${ikanDapat.nama}*\n💵 Nilai: R
 
             if (cmd === 'jala') {
                 const now = Date.now();
-                // Cooldown jala: 2 minit (120,000 ms)
-                if (now - (cdMancing.get(senderId + '_jala') || 0) < 120000) {
-                    return sock.sendMessage(jid, { text: `⏳ Jala sedang dikeringkan! Tunggu ${Math.ceil((120000 - (now - (cdMancing.get(senderId + '_jala') || 0))) / 1000)} saat lagi.` }, { quoted: m });
+                // Cooldown jala: 1 minit (60,000 ms)
+                if (now - (cdMancing.get(senderId + '_jala') || 0) < 30000) {
+                    return sock.sendMessage(jid, { text: `⏳ Jala sedang dikeringkan! Tunggu ${Math.ceil((30000 - (now - (cdMancing.get(senderId + '_jala') || 0))) / 1000)} saat lagi.` }, { quoted: m });
                 }
 
                 if (!pData.jala || pData.jala.qty <= 0) {
@@ -425,6 +428,7 @@ let caption = `🎣 *TANGKAPAN JORAN*\n\n🐟 *${ikanDapat.nama}*\n💵 Nilai: R
                     tangkapan = { ...tangkapan, rarity: rarJala, harga: Math.round(tangkapan.harga * penggandaJala(user)) };
                     koleksiJala.push({ nama: tangkapan.nama, harga: tangkapan.harga, rarity: rarJala });
                     pData.tong_ikan.push(tangkapan);
+                    catatSejarah(pData, tangkapan, rarJala);
                     totalHarga += tangkapan.harga;
                     
                     // Paparkan buff jika ada

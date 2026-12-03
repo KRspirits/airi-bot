@@ -11,11 +11,11 @@ export default {
 
         // 1. KATALOG 20 PERANTI PINTAR (.device)
         if (cmd === 'device') {
-            let list = `┌───「 📱 𝗞𝗘𝗗𝗔𝗜 𝗚𝗔𝗝𝗘𝗧 & 𝗣𝗘𝗥𝗔𝗡𝗧𝗜 𝗣𝗜𝗡𝗧𝗔𝗥 」\n├───────────────────────────\n`;
+            let list = `*📱 𝗞𝗘𝗗𝗔𝗜 𝗚𝗔𝗝𝗘𝗧 & 𝗣𝗘𝗥𝗔𝗡𝗧𝗜 𝗣𝗜𝗡𝗧𝗔𝗥*\n• ───────────────────────────\n`;
             PHONE_DEVICES.forEach(p => {
-                list += `├ [${p.id}] *${p.name}*\n│   💵 RM ${p.price.toLocaleString()} | ✨ ${p.bonus}\n`;
+                list += `• [${p.id}] *${p.name}*\n│   💵 RM ${p.price.toLocaleString()} | ✨ ${p.bonus}\n`;
             });
-            list += `└───────────────────────────\nBeli guna arahan: \`.beli_phone [id]\``;
+            list += `\nBeli guna arahan: \`.beli_phone [id]\``;
 
             return sock.sendMessage(jid, { text: list }, { quoted: m });
         }

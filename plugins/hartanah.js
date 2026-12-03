@@ -68,11 +68,11 @@ export default {
         }
 
         // 3. SENARAI HARTANAH (.list_hartanah)
-        let katalog = `┌───「 🏘️ 𝗛𝗔𝗥𝗧𝗔𝗡𝗔𝗛 𝗕𝗘𝗥𝗡𝗜𝗟𝗔𝗜 𝗧𝗜𝗡𝗚𝗚𝗜 」\n├───────────────────────────\n`;
+        let katalog = `*🏘️ 𝗛𝗔𝗥𝗧𝗔𝗡𝗔𝗛 𝗕𝗘𝗥𝗡𝗜𝗟𝗔𝗜 𝗧𝗜𝗡𝗚𝗚𝗜*\n• ───────────────────────────\n`;
         for (const [id, h] of Object.entries(SENARAI_HARTANAH)) {
-            katalog += `├ [${id}] *${h.name}*\n│   💵 Harga : RM ${h.price.toLocaleString()}\n│   📈 Hasil : RM ${h.income.toLocaleString()} / hari\n`;
+            katalog += `• [${id}] *${h.name}*\n│   💵 Harga : RM ${h.price.toLocaleString()}\n│   📈 Hasil : RM ${h.income.toLocaleString()} / hari\n`;
         }
-        katalog += `└───────────────────────────\nBeli guna: \`.beli_rumah [no]\`\nKutip sewa: \`.kutip_sewa\``;
+        katalog += `\nBeli guna: \`.beli_rumah [no]\`\nKutip sewa: \`.kutip_sewa\``;
 
         return sock.sendMessage(jid, { text: katalog }, { quoted: m });
     }

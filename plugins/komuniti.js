@@ -58,11 +58,11 @@ export default {
 
             return sock.sendMessage(jid, {
                 text: `
-┌───「 🪆 𝗨𝗦𝗜𝗞𝗔𝗡 𝗦𝗔𝗡𝗧𝗔𝗨 𝗠𝗔𝗬𝗔 」
-├ 🎯 𝗠𝗮𝗻𝗴𝘀𝗮 : @${targetJid.split('@')[0]}
-├ 💥 𝗞𝗲𝘀    : Dukun menghantar angin lintar muntah jarum!
-├ 💸 𝗞𝗲𝘀𝗮𝗻  : Duit mangsa tercicir RM ${bocor.toLocaleString()}!
-└───────────────────────────
+*🪆 𝗨𝗦𝗜𝗞𝗔𝗡 𝗦𝗔𝗡𝗧𝗔𝗨 𝗠𝗔𝗬𝗔*
+• 🎯 𝗠𝗮𝗻𝗴𝘀𝗮 : @${targetJid.split('@')[0]}
+• 💥 𝗞𝗲𝘀    : Dukun menghantar angin lintar muntah jarum!
+• 💸 𝗞𝗲𝘀𝗮𝗻  : Duit mangsa tercicir RM ${bocor.toLocaleString()}!
+
 💬 𝗔𝗶𝗿𝗶: "Kena santau online ke tu? Pergi cari air penawar cepat!"`,
                 mentions: [targetJid]
             }, { quoted: m });

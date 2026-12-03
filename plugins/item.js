@@ -1,3 +1,6 @@
+import { adaKenderaan } from '../lib/kenderaan.js';
+import { ensureP, savePancingDB } from '../lib/fish.js';
+import { KEDAI } from '../lib/kedaidata.js';
 import { kadarJual, kadBarang } from '../lib/items.js';
 import { VEHICLES, PHONE_DEVICES } from '../lib/gamedata.js';
 
@@ -39,13 +42,26 @@ export default {
             const b = cari(id);
             if (!b) return reply('❌ Barang tu tak ada. Taip `.item` untuk tengok ID.');
             if (b.kind === 'vehicle') {
-                if (user.vehicle && user.vehicle.name) return reply(`❌ Awak dah ada kenderaan (${user.vehicle.name}). Jual dulu dengan \`.item jual\`.`);
+                if (adaKenderaan(user)) return reply(`❌ Awak dah ada kenderaan (${user.vehicle.name}). Jual dulu dengan \`.item jual\`.`);
                 const v = VEHICLES.find(x => x.id === b.ref);
                 if (!v) return reply('❌ Data kenderaan ni tak wujud lagi.');
                 user.vehicle = { name: v.name, speed: v.speed, tier: v.type };
                 buang(id);
                 await db.saveUser(user);
                 return reply(`🚗 *${v.name}* dah masuk garaj awak. Kelajuan ${v.speed} km/h.`);
+            }
+            if (b.kind === 'gear') {
+                const { kat, id: gid } = b.ref || {};
+                const item = KEDAI[kat]?.[gid];
+                if (!item) return reply('❌ Peralatan ni tak wujud lagi.');
+                const pd = ensureP(m.senderJid || m.key.participant || m.key.remoteJid);
+                const { harga: _h, ket: _k, ...simpan } = item;
+                if (kat === 'akuarium') pd.akuarium = { ...simpan, ikan: pd.akuarium?.ikan || [] };
+                else pd[kat] = { ...simpan };
+                buang(id);
+                savePancingDB();
+                await db.saveUser(user);
+                return reply(`🎣 *${item.nama}* dah dipasang. ${item.ket || ''}`);
             }
             if (b.kind === 'phone') {
                 user.inventory = user.inventory || {};

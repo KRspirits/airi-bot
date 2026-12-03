@@ -124,7 +124,7 @@ export default {
     category: 'ekonomi',
     execute: async ({ sock, m, db }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         const reply = (text) => sock.sendMessage(jid, { text }, { quoted: m });
         try {
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || m.message?.imageMessage?.caption || m.message?.documentMessage?.caption || '';

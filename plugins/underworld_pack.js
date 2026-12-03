@@ -3,7 +3,7 @@ import { resolveJid } from '../lib/lidmap.js';
 import { sceneCard } from '../lib/scene.js';
 export default {
     name: 'underworld_pack',
-    alias: ['rompak', 'rob', 'hackbank', 'santau', 'hutang_ahlong', 'bayar_ahlong'],
+    alias: ['rompak', 'rob', 'hackbank'],
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;

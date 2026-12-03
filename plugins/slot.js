@@ -38,14 +38,14 @@ export default {
             await db.saveUser(user);
 
             const responJackpot = `
-┌───「 🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗝𝗔𝗖𝗞𝗣𝗢𝗧 𝟳𝟳𝟳! 」
+*🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗝𝗔𝗖𝗞𝗣𝗢𝗧 𝟳𝟳𝟳!*
 │
 │       [ ${roda1} | ${roda2} | ${roda3} ] 💥
 │
-├───「 𝗠𝗔𝗛𝗔 𝗞𝗘𝗥𝗔𝗠𝗔𝗧 」───────
-├ 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
-├ 💰 𝗠𝗲𝗻𝗮𝗻𝗴  : +RM ${menang.toLocaleString()} (x10)
-└───────────────────────────
+• ───「 𝗠𝗔𝗛𝗔 𝗞𝗘𝗥𝗔𝗠𝗔𝗧 」───────
+• 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
+• 💰 𝗠𝗲𝗻𝗮𝗻𝗴  : +RM ${menang.toLocaleString()} (x10)
+
 💬 𝗔𝗶𝗿𝗶: "GILA BABI JACKPOT 777! Rezeki terpijak ke awak pakai minyak dagu ni?!"`;
             return sock.sendMessage(jid, { text: responJackpot }, { quoted: m });
         }
@@ -57,14 +57,14 @@ export default {
             await db.saveUser(user);
 
             const responTigaSama = `
-┌───「 🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗠𝗘𝗡𝗔𝗡𝗚 𝗕𝗘𝗦𝗔𝗥 」
+*🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗠𝗘𝗡𝗔𝗡𝗚 𝗕𝗘𝗦𝗔𝗥*
 │
 │       [ ${roda1} | ${roda2} | ${roda3} ] ✨
 │
-├───「 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 」─────────
-├ 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
-├ 💰 𝗠𝗲𝗻𝗮𝗻𝗴  : +RM ${menang.toLocaleString()} (x4)
-└───────────────────────────
+• ───「 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 」─────────
+• 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
+• 💰 𝗠𝗲𝗻𝗮𝗻𝗴  : +RM ${menang.toLocaleString()} (x4)
+
 💬 𝗔𝗶𝗿𝗶: "Not bad, melekat tiga-tiga biji! Cuci duit cepat sebelum lesap balik."`;
             return sock.sendMessage(jid, { text: responTigaSama }, { quoted: m });
         }
@@ -76,14 +76,14 @@ export default {
             await db.saveUser(user);
 
             const responDuaSama = `
-┌───「 🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗟𝗨𝗖𝗞𝗬 𝗗𝗢𝗨𝗕𝗟𝗘 」
+*🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗟𝗨𝗖𝗞𝗬 𝗗𝗢𝗨𝗕𝗟𝗘*
 │
 │       [ ${roda1} | ${roda2} | ${roda3} ]
 │
-├───「 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 」─────────
-├ 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
-├ 💰 𝗣𝘂𝗹𝗮𝗻𝗴  : +RM ${menang.toLocaleString()}
-└───────────────────────────
+• ───「 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 」─────────
+• 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
+• 💰 𝗣𝘂𝗹𝗮𝗻𝗴  : +RM ${menang.toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "Dua biji lekat. Ada la untung sikit buat topup kredit e-wallet awak tu."`;
             return sock.sendMessage(jid, { text: responDuaSama }, { quoted: m });
         }
@@ -100,15 +100,15 @@ export default {
         const airiBahan = roastsKalah[Math.floor(Math.random() * roastsKalah.length)];
 
         const responKalah = `
-┌───「 🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗟𝗘𝗕𝗨𝗥 」
+*🎰 𝗠𝗘𝗦𝗜𝗡 𝗦𝗟𝗢𝗧: 𝗟𝗘𝗕𝗨𝗥*
 │
 │       [ ${roda1} | ${roda2} | ${roda3} ] ❌
 │
-├───「 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 」─────────
-├ 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
-├ 💸 𝗞𝗲𝗿𝘂𝗴𝗶𝗮𝗻: -RM ${taruhan.toLocaleString()}
-├ 💼 𝗕𝗮𝗸𝗶 𝗣𝗼𝗸𝗲𝘁: RM ${user.wallet.toLocaleString()}
-└───────────────────────────
+• ───「 𝗞𝗘𝗣𝗨𝗧𝗨𝗦𝗔𝗡 」─────────
+• 💵 𝗧𝗮𝗿𝘂𝗵𝗮𝗻 : RM ${taruhan.toLocaleString()}
+• 💸 𝗞𝗲𝗿𝘂𝗴𝗶𝗮𝗻: -RM ${taruhan.toLocaleString()}
+• 💼 𝗕𝗮𝗸𝗶 𝗣𝗼𝗸𝗲𝘁: RM ${user.wallet.toLocaleString()}
+
 💬 𝗔𝗶𝗿𝗶: "${airiBahan}"`;
 
         return sock.sendMessage(jid, { text: responKalah }, { quoted: m });

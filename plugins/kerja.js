@@ -57,11 +57,11 @@ export default {
         cooldownKerja.set(senderId, now);
 
         const respon = `
-┌───「 💼 𝗣𝗘𝗡𝗝𝗔𝗡𝗔𝗔𝗡 𝗚𝗔𝗝𝗜: 𝗦𝗘𝗟𝗘𝗦𝗔𝗜 」
-├ 🛠️ 𝗝𝗮𝘄𝗮𝘁𝗮𝗻 : ${job.jawatan}
-├ 💵 𝗨𝗽𝗮𝗵     : +RM ${gaji.toLocaleString()}
-├ 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${job.cerita}
-└───────────────────────────
+*💼 𝗣𝗘𝗡𝗝𝗔𝗡𝗔𝗔𝗡 𝗚𝗔𝗝𝗜: 𝗦𝗘𝗟𝗘𝗦𝗔𝗜*
+• 🛠️ 𝗝𝗮𝘄𝗮𝘁𝗮𝗻 : ${job.jawatan}
+• 💵 𝗨𝗽𝗮𝗵     : +RM ${gaji.toLocaleString()}
+• 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${job.cerita}
+
 💬 𝗔𝗶𝗿𝗶: "${job.roast}"`;
 
         return sock.sendMessage(jid, { text: respon }, { quoted: m });

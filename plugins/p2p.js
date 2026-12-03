@@ -5,7 +5,7 @@ export default {
     alias: ['p2p', 'jual_market', 'beli_market'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderJid = m.key.participant || jid;
+        const senderJid = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const args = teks.trim().split(' ').slice(1);
         const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();
@@ -43,11 +43,11 @@ export default {
                 return sock.sendMessage(jid, { text: '🛒 Pasaran lelongan P2P kosong buat masa ini.' }, { quoted: m });
             }
 
-            let str = `┌───「 🛒 𝗣𝗔𝗦𝗔𝗥𝗔𝗡 𝗟𝗘𝗟𝗢𝗡𝗚𝗔𝗡 𝗣𝟮𝗣 」\n├───────────────────────────\n`;
+            let str = `*🛒 𝗣𝗔𝗦𝗔𝗥𝗔𝗡 𝗟𝗘𝗟𝗢𝗡𝗚𝗔𝗡 𝗣𝟮𝗣*\n• ───────────────────────────\n`;
             pasarP2P.forEach(item => {
-                str += `├ 🔖 Kod: *${item.listingId}* (${item.jenis.toUpperCase()})\n│   📦 Item: ${item.itemId}\n│   👤 Penjual: ${item.namaPenjual}\n│   💵 Harga: RM ${item.harga.toLocaleString()}\n`;
+                str += `• 🔖 Kod: *${item.listingId}* (${item.jenis.toUpperCase()})\n│   📦 Item: ${item.itemId}\n│   👤 Penjual: ${item.namaPenjual}\n│   💵 Harga: RM ${item.harga.toLocaleString()}\n`;
             });
-            str += `└───────────────────────────\nTaip \`.beli_market [Kod]\` untuk membeli barang!`;
+            str += `\nTaip \`.beli_market [Kod]\` untuk membeli barang!`;
 
             return sock.sendMessage(jid, { text: str }, { quoted: m });
         }

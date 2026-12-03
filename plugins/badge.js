@@ -31,11 +31,11 @@ Awak belum layak menuntut sebarang lencana kehormat!
             }, { quoted: m });
         }
 
-        let senarai = `┌───「 🎖️ 𝗣𝗔𝗣𝗔𝗡 𝗚𝗘𝗟𝗔𝗥𝗔𝗡 𝗗𝗔𝗡 𝗟𝗘𝗡𝗖𝗔𝗡𝗔 」\n├───────────────────────────\n`;
+        let senarai = `*🎖️ 𝗣𝗔𝗣𝗔𝗡 𝗚𝗘𝗟𝗔𝗥𝗔𝗡 𝗗𝗔𝗡 𝗟𝗘𝗡𝗖𝗔𝗡𝗔*\n• ───────────────────────────\n`;
         badgesEarned.forEach(b => {
-            senarai += `├ ✨ *${b}*\n`;
+            senarai += `• ✨ *${b}*\n`;
         });
-        senarai += `└───────────────────────────\nLencana kini terpapar pada profil rasmi anda (\`.myid\`).`;
+        senarai += `\nLencana kini terpapar pada profil rasmi anda (\`.myid\`).`;
 
         return sock.sendMessage(jid, { text: senarai }, { quoted: m });
     }

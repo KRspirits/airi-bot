@@ -40,7 +40,7 @@ export default {
     category: 'berita',
     execute: async ({ sock, m }) => {
         const jid = m.key.remoteJid;
-        const sender = m.key.participant || jid;
+        const sender = m.senderJid || m.key.participant || jid;
         if (!allow(sender + ':berita', 15000)) {
             return sock.sendMessage(jid, { text: '⏳ Berita baru dikemas kini, tunggu sebentar.' }, { quoted: m });
         }

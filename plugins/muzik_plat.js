@@ -129,7 +129,7 @@ export default {
     alias: ['jawab', 'lelong_plat', 'beli_plat'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
-        const senderJid = m.key.participant || jid;
+        const senderJid = m.senderJid || m.key.participant || jid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
         const args = teks.trim().split(' ').slice(1);
         const cmd = teks.slice(1).trim().split(' ')[0].toLowerCase();
@@ -153,17 +153,17 @@ export default {
             };
 
             const teksKuiz = `
-┌───「 🎤 𝗔𝗜𝗥𝗜 𝗞𝗨𝗜𝗭 𝗠𝗨𝗭𝗜𝗞: 𝗦𝗔𝗠𝗕𝗨𝗡𝗚 𝗟𝗜𝗥𝗜𝗞! 」
-├ 👤 𝗔𝗿𝘁𝗶𝘀  : ${chosen.artist}
-├ 📝 𝗧𝗲𝗺𝗮   : ${chosen.theme}
-├───────────────────────────
-├ 🎶 *Bait Awal Lirik:*
+*🎤 𝗔𝗜𝗥𝗜 𝗞𝗨𝗜𝗭 𝗠𝗨𝗭𝗜𝗞: 𝗦𝗔𝗠𝗕𝗨𝗡𝗚 𝗟𝗜𝗥𝗜𝗞!*
+• 👤 𝗔𝗿𝘁𝗶𝘀  : ${chosen.artist}
+• 📝 𝗧𝗲𝗺𝗮   : ${chosen.theme}
+• ───────────────────────────
+• 🎶 *Bait Awal Lirik:*
 │   _"${chosen.lines}"_
-├───────────────────────────
-├ ❓ *Tugasan :* Sambung baris lirik seterusnya!
-├ 💰 *Hadiah  :* +RM ${chosen.reward.toLocaleString()} Tunai
-├ ⏳ *Masa    :* 45 Saat
-└───────────────────────────
+• ───────────────────────────
+• ❓ *Tugasan :* Sambung baris lirik seterusnya!
+• 💰 *Hadiah  :* +RM ${chosen.reward.toLocaleString()} Tunai
+• ⏳ *Masa    :* 45 Saat
+
 👉 Taip segera: \`.jawab [sambungan lirik]\`!`;
 
             await sock.sendMessage(jid, { text: teksKuiz });
@@ -225,11 +225,11 @@ export default {
         // C. SENARAI PLAT NOMBOR VIP JPJ (.lelong_plat)
         // -------------------------------------------------------------
         if (cmd === 'lelong_plat') {
-            let uiPlat = `┌───「 🚘 𝗣𝗔𝗦𝗔𝗥𝗔𝗡 𝗣𝗟𝗔𝗧 𝗩𝗜𝗣 𝗝𝗣𝗝 𝗘𝗞𝗦𝗞𝗟𝗨𝗦𝗜𝗙 」\n├───────────────────────────\n`;
+            let uiPlat = `*🚘 𝗣𝗔𝗦𝗔𝗥𝗔𝗡 𝗣𝗟𝗔𝗧 𝗩𝗜𝗣 𝗝𝗣𝗝 𝗘𝗞𝗦𝗞𝗟𝗨𝗦𝗜𝗙*\n• ───────────────────────────\n`;
             VIP_PLATES.forEach((p, idx) => {
-                uiPlat += `├ [${idx + 1}] *${p.plate}*\n│   💵 Harga: RM ${p.price.toLocaleString()}\n│   📝 Nota : ${p.desc}\n`;
+                uiPlat += `• [${idx + 1}] *${p.plate}*\n│   💵 Harga: RM ${p.price.toLocaleString()}\n│   📝 Nota : ${p.desc}\n`;
             });
-            uiPlat += `└───────────────────────────\nBeli plat idaman untuk jentera anda: \`.beli_plat [nombor]\``;
+            uiPlat += `\nBeli plat idaman untuk jentera anda: \`.beli_plat [nombor]\``;
 
             return sock.sendMessage(jid, { text: uiPlat }, { quoted: m });
         }
@@ -260,11 +260,11 @@ export default {
 
             return sock.sendMessage(jid, {
                 text: `
-┌───「 👑 𝗣𝗘𝗡𝗗𝗔𝗙𝗧𝗔𝗥𝗔𝗡 𝗣𝗟𝗔𝗧 𝗩𝗜𝗣 𝗦𝗘𝗟𝗘𝗦𝗔𝗜 」
-├ 🏷️ 𝗡𝗼. 𝗣𝗹𝗮𝘁 : [ ${platDipilih.plate} ]
-├ 🚗 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${user.vehicle.name}
-├ 💵 𝗕𝗮𝘆𝗮𝗿𝗮𝗻 : RM ${platDipilih.price.toLocaleString()}
-└───────────────────────────
+*👑 𝗣𝗘𝗡𝗗𝗔𝗙𝗧𝗔𝗥𝗔𝗡 𝗣𝗟𝗔𝗧 𝗩𝗜𝗣 𝗦𝗘𝗟𝗘𝗦𝗔𝗜*
+• 🏷️ 𝗡𝗼. 𝗣𝗹𝗮𝘁 : [ ${platDipilih.plate} ]
+• 🚗 𝗝𝗲𝗻𝘁𝗲𝗿𝗮 : ${user.vehicle.name}
+• 💵 𝗕𝗮𝘆𝗮𝗿𝗮𝗻 : RM ${platDipilih.price.toLocaleString()}
+
 Plat VIP kini rasmi dipasang pada jentera anda dan terpapar megah di \`.myid\`!
 💬 𝗔𝗶𝗿𝗶: "Fuhhh melaram habis jentera kat highway lepas ni, ada gaya orang kaya!" ✨`
             }, { quoted: m });

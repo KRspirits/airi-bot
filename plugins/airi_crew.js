@@ -58,7 +58,7 @@ export default {
     name: 'airi_crew', priority: 10,
     alias: ['geng', 'heist', 'sertai_heist', 'pameran', 'undi_pameran'],
     execute: async ({ sock, m, user, db }) => {
-        const jid = m.key.remoteJid, sender = m.key.participant || jid;
+        const jid = m.key.remoteJid, sender = m.senderJid || m.key.participant || jid;
         const p = parseCmd(extractText(m.message)); if (!p) return;
         const { cmd, args } = p, reply = (text, extra = {}) => sock.sendMessage(jid, { text, ...extra }, { quoted: m });
         if (!jid.endsWith('@g.us')) return reply('Command ni untuk dalam group sahaja ya! 🌸');

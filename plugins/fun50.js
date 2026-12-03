@@ -248,7 +248,7 @@ export default {
     execute: async ({ sock, m }) => {
         try {
             const jid = m.key.remoteJid;
-            const sender = m.key.participant || jid;
+            const sender = m.senderJid || m.key.participant || jid;
             const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';
             const parts = teks.trim().split(/\s+/);
             const cmd = parts[0].slice(1).toLowerCase();
