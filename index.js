@@ -283,3 +283,5 @@ async function main() {
 }
 main().catch(err => console.error('[FATAL]', err));
 process.on('unhandledRejection', e => console.error('[UNHANDLED]', e));
+// Ralat synchronous yang tak ditangkap tak boleh bunuh bot: log & teruskan
+process.on('uncaughtException', e => console.error('[UNCAUGHT]', e && e.stack ? e.stack : e));
