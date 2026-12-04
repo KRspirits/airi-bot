@@ -1,7 +1,7 @@
 import { catatMedia } from './lib/mediaSimpan.js';
 import { usingMongo } from './lib/store.js';
 import { catatLid, resolveJid, resolveAsync } from './lib/lidmap.js';
-import makeWASocket, { useMultiFileAuthState, DisconnectReason } from '@whiskeysockets/baileys';
+import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from '@whiskeysockets/baileys';
 import pino from 'pino';
 import express from 'express';
 import path from 'path';
@@ -75,7 +75,12 @@ async function connect() {
             auth = await useMultiFileAuthState('./session_airi');
         }
 
+        // Guna versi protokol WhatsApp terkini (versi lama buat QR tak keluar)
+        let versiWA;
+        try { versiWA = (await fetchLatestBaileysVersion()).version; console.log('[WA] versi protokol:', versiWA.join('.')); }
+        catch (e) { console.error('[WA] gagal ambil versi terkini, guna versi bawaan:', e.message); }
         sock = makeWASocket({ 
+            ...(versiWA ? { version: versiWA } : {}),
             auth: auth.state, 
             logger: pino({ level: 'silent' }), 
             browser: ['Airi OS', 'Safari', '2.0.0'], 
