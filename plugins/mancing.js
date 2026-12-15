@@ -340,11 +340,11 @@ export default {
                 const rodLuck = pData.rod?.buff_luck || 0;          // luck joran (%): tambah Legend & Secret
                 const akuLegend = pData.akuarium?.luck_legend || 0; // luck akuarium
                 const akuSecret = pData.akuarium?.luck_secret || 0;
-                const T_FOSSIL = 0.0002;                       // fosil: 0.02% (lebih rendah dari Secret)
-                const T_SECRET = T_FOSSIL + 0.0005 + rodLuck * 0.01 + akuSecret;
-                const T_MITOS = T_SECRET + 0.0045 + tide + Math.min(0.01, bufMitos); // luck mythic max +1%
-                const T_LEGEND = T_MITOS + 0.015 + rodLuck * 0.1 + akuLegend + umpanBonus * 0.05;
-                const T_RARE = T_LEGEND + 0.12 + rareBuf;
+                const T_FOSSIL = 0.0005;                       // fosil: 0.02% (lebih rendah dari Secret)
+                const T_SECRET = T_FOSSIL + 0.002 + rodLuck * 0.01 + akuSecret;
+                const T_MITOS = T_SECRET + 0.008 + tide + Math.min(0.01, bufMitos); // luck mythic max +1%
+                const T_LEGEND = T_MITOS + 0.03 + rodLuck * 0.1 + akuLegend + umpanBonus * 0.05;
+                const T_RARE = T_LEGEND + 0.18 + rareBuf;
                 const T_BIASA = T_RARE + 0.65;
                 if (rng < T_FOSSIL) { rarity = 'fossil'; ikanDapat = pilih(IKAN_FOSSIL); }
                 else if (rng < T_SECRET) { rarity = 'secret'; ikanDapat = pilih(IKAN_SECRET); }
@@ -417,7 +417,7 @@ if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] 
                 for (let i = 0; i < jumlahTangkapan; i++) {
                     const rngJala = Math.random();
                     // Drop rate Hardcore untuk Jala
-                    const jFossil = 0.0002, jSecret = jFossil + 0.0005 + (pData.jala.bonus_secret || 0) + (pData.rod?.buff_luck || 0) * 0.01 + (pData.akuarium?.luck_secret || 0), jMitos = jSecret + 0.0045 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.015 + (pData.jala.bonus_legend || 0) + (pData.rod?.buff_luck || 0) * 0.1 + (pData.akuarium?.luck_legend || 0), jRare = jLegend + 0.12 + Math.min(0.02, pData.jala.bonus_rare || 0), jBiasa = jRare + 0.65;
+                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + (pData.rod?.buff_luck || 0) * 0.01 + (pData.akuarium?.luck_secret || 0), jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + (pData.rod?.buff_luck || 0) * 0.1 + (pData.akuarium?.luck_legend || 0), jRare = jLegend + 0.18 + Math.min(0.02, pData.jala.bonus_rare || 0), jBiasa = jRare + 0.65;
                     let tangkapan = rngJala < jFossil ? IKAN_FOSSIL[Math.floor(Math.random() * IKAN_FOSSIL.length)] : rngJala < jSecret ? IKAN_SECRET[Math.floor(Math.random() * IKAN_SECRET.length)] :
                                     rngJala < jMitos ? IKAN_MITOS[Math.floor(Math.random() * IKAN_MITOS.length)] :
                                     rngJala < jLegend ? IKAN_LEGEND[Math.floor(Math.random() * IKAN_LEGEND.length)] :

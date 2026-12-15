@@ -1,3 +1,4 @@
+import { tagline } from '../lib/gaya.js';
 import { dashboardCard } from '../lib/cards.js';
 import { getAvatar } from '../lib/render.js';
 import { MENU_ZONES } from '../lib/menudata.js';
@@ -74,6 +75,6 @@ export default {
             console.error('[MENU KAD]', e.message);
         }
         const teks = seksyen.map(s => `*${s.tajuk}*\n` + s.baris.map(([c, k]) => `${c} — ${k}`).join('\n')).join('\n\n');
-        return sock.sendMessage(jid, { text: `📜 *MENU AIRI'S CORNER*\n\n${teks}` }, { quoted: m });
+        return sock.sendMessage(jid, { text: `⚡ *AIRI'S CORNER* ⚡\n━━━━━━━━━━━━━━━━━━━━\n${teks}\n━━━━━━━━━━━━━━━━━━━━\n_${tagline()}_\n_Taip \`.mula\` untuk mula · \`.kad_saya\` untuk koleksi_` }, { quoted: m });
     }
 };

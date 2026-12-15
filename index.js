@@ -140,6 +140,13 @@ async function connect() {
                     return;
                 }
 
+                // 440 = sesi digantikan: ada bot lain guna nombor/sesi yang sama. Jangan sambung semula (elak tendang-menendang).
+                if (code === (DisconnectReason.connectionReplaced ?? 440)) {
+                    console.log('🛑 Sesi digantikan (440): ada instance bot lain guna sesi ini. Matikan instance lain (Render/HF/komputer), kemudian restart bot ini.');
+                    connecting = false;
+                    return;
+                }
+
                 console.log(`⚠️ Sambungan terputus (${code ?? '?'}). Sambung semula dalam ${backoff / 1000}s...`);
                 setTimeout(() => { connecting = false; connect(); }, backoff); 
                 backoff = Math.min(backoff * 2, 30000);
