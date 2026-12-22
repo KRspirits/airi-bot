@@ -3,6 +3,7 @@ import { getAvatar } from '../lib/render.js';
 import { extractText, parseCmd, mentions, num, rm, pick, rand } from '../lib/util.js';
 import { sendCard } from '../lib/render.js';
 import { renderCatchCard } from '../lib/card.js';
+import { KOLEKSI } from '../lib/koleksi.js';
 import { CATALOG, ensureP, ownedNames, rarityOf, savePancingDB } from '../lib/fish.js';
 import { standings } from '../lib/season.js';
 import { claim } from '../lib/mythic.js';
@@ -12,11 +13,11 @@ import { VEHICLES } from '../lib/gamedata.js';
 // Koleksi: album, gabung ikan (hibrid), liga mingguan, tangkap makhluk mitos.
 const ORDER = ['sampah', 'biasa', 'rare', 'mitos'];
 // Hadiah lengkap set (sekali je per set). Besar sengaja, ikut arahan owner.
-const SET_REWARD = { biasa: 1000000, rare: 10000000, legend: 50000000, mitos: 100000000, secret: 1000000000, fossil: 500000000 }; // ganjaran set penuh
-const PAGE_REWARD = { biasa: 500000, rare: 3000000, legend: 25000000, mitos: 20000000, secret: 250000000, fossil: 100000000 };  // ganjaran setiap halaman (12 ikan) lengkap
-const IKAN_PER_HALAMAN = 12;
+const SET_REWARD = { legend: 500000000, mitos: 1000000000, secret: 5000000000, fossil: 2000000000 }; // ganjaran set penuh
+const PAGE_REWARD = { legend: 100000000, mitos: 200000000, secret: 1000000000, fossil: 500000000 };  // ganjaran setiap halaman (12 ikan) lengkap
+const IKAN_PER_HALAMAN = 10;
 // Nombor album: 1 = biasa, 2 = rare, 3 = mitos.
-const ALBUM_NO = { '1': 'biasa', '2': 'rare', '3': 'legend', '4': 'mitos', '5': 'secret', '6': 'fossil' };
+const ALBUM_NO = { '1': 'legend', '2': 'mitos', '3': 'secret', '4': 'fossil' };
 const ALBUM_LABEL = { biasa: 'ALBUM 1 · BIASA', rare: 'ALBUM 2 · RARE', legend: 'ALBUM 3 · LEGEND', mitos: 'ALBUM 4 · MYTHIC', secret: 'ALBUM 5 · SECRET', fossil: 'ALBUM 6 · FOSSIL' };
 const TIER_TAJUK = { biasa: 'Biasa', rare: 'Rare', legend: 'Legend', mitos: 'Mythic', secret: 'Secret', fossil: 'Fossil' };
 const hadiahAlbum = sub => `🎁 *Hadiah ${TIER_TAJUK[sub] || sub}*\n📄 Setiap halaman lengkap (${IKAN_PER_HALAMAN} ikan): RM ${(PAGE_REWARD[sub] || 0).toLocaleString('en-US')}\n📚 Set penuh: RM ${(SET_REWARD[sub] || 0).toLocaleString('en-US')}`;
@@ -47,21 +48,21 @@ export default {
                 let total = 0; const got = [], halaman = [];
                 for (const r of ['biasa', 'rare', 'mitos']) {
                     // ganjaran per halaman yang lengkap
-                    const bilHalaman = Math.ceil(CATALOG[r].length / IKAN_PER_HALAMAN);
+                    const bilHalaman = Math.ceil(KOLEKSI[r].length / IKAN_PER_HALAMAN);
                     for (let p = 1; p <= bilHalaman; p++) {
                         const kunci = `${r}_${p}`;
-                        const ikanHalaman = CATALOG[r].slice((p - 1) * IKAN_PER_HALAMAN, p * IKAN_PER_HALAMAN);
+                        const ikanHalaman = KOLEKSI[r].slice((p - 1) * IKAN_PER_HALAMAN, p * IKAN_PER_HALAMAN);
                         if (user.album_page_claim[kunci] || !ikanHalaman.every(f => owned.has(f.nama))) continue;
                         user.album_page_claim[kunci] = true; total += PAGE_REWARD[r]; halaman.push(`${r} hal.${p}`);
                     }
                     // ganjaran set penuh
-                    if (user.album_claim[r] || !CATALOG[r].every(f => owned.has(f.nama))) continue;
+                    if (user.album_claim[r] || !KOLEKSI[r].every(f => owned.has(f.nama))) continue;
                     user.album_claim[r] = true; total += SET_REWARD[r]; got.push(r);
                     const b = `Pakar ${r}`; if (!user.badges.includes(b)) user.badges.push(b);
                 }
                 // album penuh: ketiga-tiga set siap -> kenderaan paling mahal dalam showroom (barang, boleh pakai)
                 let kenderaanTxt = '';
-                if (!user.album_kenderaan && ['biasa', 'rare', 'legend', 'mitos', 'secret', 'fossil'].every(r => user.album_claim[r])) {
+                if (!user.album_kenderaan && ['legend', 'mitos', 'secret', 'fossil'].every(r => user.album_claim[r])) {
                     const v = [...VEHICLES].sort((a, b) => b.price - a.price)[0];
                     user.items = Array.isArray(user.items) ? user.items : [];
                     user.items.push({ id: 'AL' + Date.now().toString(36).slice(-4), nama: v.name, desc: 'Ganjaran album penuh', nilai: v.price, bida: 0, kategori: 'Kenderaan', nadir: 'LEGENDARI', kind: 'vehicle', ref: v.id, t: Date.now() });
@@ -76,9 +77,9 @@ export default {
                 return reply(`🎉 *GANJARAN ALBUM!*\n${bahagian.join('\n')}\nHadiah tunai: ${rm(total)}${kenderaanTxt}`);
             }
             sub = ALBUM_NO[sub] || sub;
-            if (!CATALOG[sub] || sub === 'sampah') return reply('Pilihan: `.album 1` (biasa) | `.album 2` (rare) | `.album 3` (legend) | `.album 4` (mythic) | `.album 5` (secret) | `.album 6` (fossil) | `.album klaim`');
+            if (!KOLEKSI[sub] || sub === 'sampah') return reply('Pilihan: `.album 1` (legend) | `.album 2` (mythic) | `.album 3` (secret) | `.album 4` (fossil) | `.album klaim`');
             await reply(hadiahAlbum(sub));
-            const semua = CATALOG[sub].map(f => ({ nama: f.nama, rarity: sub, owned: owned.has(f.nama) }));
+            const semua = KOLEKSI[sub].map(f => ({ nama: f.nama, rarity: sub, owned: owned.has(f.nama) }));
             semua.sort((a, b) => Number(b.owned) - Number(a.owned)); // yang dah dapat dulu
             const PER = 200; // semua ikan dalam satu gambar (tak ada halaman lagi)
             const pages = Math.max(1, Math.ceil(semua.length / PER));

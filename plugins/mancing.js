@@ -1,3 +1,4 @@
+import { luckBreakdown } from '../lib/luck.js';
 import { catatSejarah } from '../lib/sejarahikan.js';
 import { renderAkuarium } from '../lib/akuariumcard.js';
 import { KEDAI, KEDAI_LV } from '../lib/kedaidata.js';
@@ -341,9 +342,9 @@ export default {
                 const akuLegend = pData.akuarium?.luck_legend || 0; // luck akuarium
                 const akuSecret = pData.akuarium?.luck_secret || 0;
                 const T_FOSSIL = 0.0005;                       // fosil: 0.02% (lebih rendah dari Secret)
-                const T_SECRET = T_FOSSIL + 0.002 + rodLuck * 0.01 + akuSecret;
+                const T_SECRET = T_FOSSIL + 0.002 + rodLuck * 0.02 + akuSecret;
                 const T_MITOS = T_SECRET + 0.008 + tide + Math.min(0.01, bufMitos); // luck mythic max +1%
-                const T_LEGEND = T_MITOS + 0.03 + rodLuck * 0.1 + akuLegend + umpanBonus * 0.05;
+                const T_LEGEND = T_MITOS + 0.03 + rodLuck * 0.3 + akuLegend + umpanBonus * 0.05;
                 const T_RARE = T_LEGEND + 0.18 + rareBuf;
                 const T_BIASA = T_RARE + 0.65;
                 if (rng < T_FOSSIL) { rarity = 'fossil'; ikanDapat = pilih(IKAN_FOSSIL); }
@@ -374,6 +375,7 @@ export default {
                 let displayBuff = '';
 
 let caption = `🎣 *TANGKAPAN JORAN*\n\n🐟 *${ikanDapat.nama}*\n💵 Nilai: RM ${ikanDapat.harga.toLocaleString()}${displayBuff}\n\n🎣 Sisa Umpan (${pData.umpan.nama || 'Tiada'}): ${pData.umpan.qty}x`;
+if (typeof caption === 'string') { const lk = luckBreakdown(pData); caption += '\n🍀 Luck: ' + lk.total.toFixed(2) + '% (joran ' + lk.joran.toFixed(2) + '% · akuarium ' + lk.akuarium.toFixed(2) + '% · umpan ' + lk.umpan.toFixed(2) + '%)'; }
 if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] untuk jual, .akuarium untuk simpan, .album untuk koleksi, .history_ikan untuk lihat sejarah.';
                 try {
                     const img = renderCatchCard({ nama: ikanDapat.nama, rarity, harga: ikanDapat.harga, saiz: 1 + (pData.reel.buff_saiz || 0), owner: user?.name || 'Warga Gelap', arahan: 'SIMPAN: .ikan  |  .akuarium [no]     JUAL: .jual_ikan' });
@@ -417,7 +419,7 @@ if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] 
                 for (let i = 0; i < jumlahTangkapan; i++) {
                     const rngJala = Math.random();
                     // Drop rate Hardcore untuk Jala
-                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + (pData.rod?.buff_luck || 0) * 0.01 + (pData.akuarium?.luck_secret || 0), jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + (pData.rod?.buff_luck || 0) * 0.1 + (pData.akuarium?.luck_legend || 0), jRare = jLegend + 0.18 + Math.min(0.02, pData.jala.bonus_rare || 0), jBiasa = jRare + 0.65;
+                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + (pData.rod?.buff_luck || 0) * 0.02 + (pData.akuarium?.luck_secret || 0), jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + (pData.rod?.buff_luck || 0) * 0.3 + (pData.akuarium?.luck_legend || 0), jRare = jLegend + 0.18 + Math.min(0.02, pData.jala.bonus_rare || 0), jBiasa = jRare + 0.65;
                     let tangkapan = rngJala < jFossil ? IKAN_FOSSIL[Math.floor(Math.random() * IKAN_FOSSIL.length)] : rngJala < jSecret ? IKAN_SECRET[Math.floor(Math.random() * IKAN_SECRET.length)] :
                                     rngJala < jMitos ? IKAN_MITOS[Math.floor(Math.random() * IKAN_MITOS.length)] :
                                     rngJala < jLegend ? IKAN_LEGEND[Math.floor(Math.random() * IKAN_LEGEND.length)] :

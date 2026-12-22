@@ -1,3 +1,4 @@
+import { KOLEKSI } from '../lib/koleksi.js';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -23,8 +24,8 @@ const ART = path.join(__dirname, '..', 'assets', 'airi.png');
 // Hadiah tunai sekali (dibayar bila pertama kali dibuka). Kecil supaya tak banjir duit.
 export const REWARDS = {
     'Pemancing Pertama': 500, 'Koleksi 10 Spesies': 1500, 'Galeri 30 Spesies': 4000,
-    'Pemburu Rare': 2500, 'Juara Rare': 8000, 'Pemilik Mitos': 5000, 'Kaki Mitos': 15000,
-    'Mitos Lengkap': 50000, 'Album Biasa Lengkap': 10000, 'Tukang Besi': 4000,
+    'Pemilik Mitos': 5000, 'Kaki Mitos': 15000, 'Mitos Lengkap': 50000,
+    'Pemburu Secret': 50000, 'Pemburu Fossil': 30000, 'Legend Lengkap': 100000, 'Tukang Besi': 4000,
     'Harta Karun': 2000, 'Penjual Gambar': 1500, 'Pemenang Lelong': 3000,
     'Penjudi Berani': 6000, 'Jutawan Kecil': 25000
 };
@@ -32,18 +33,18 @@ export const REWARDS = {
 export function computeAchievements(owned, stats = {}, catalog = CATALOG, wallet = 0) {
     const cnt = list => (list || []).filter(f => owned.has(f.nama)).length;
     const total = owned.size;
-    const rare = cnt(catalog.rare), mitos = cnt(catalog.mitos), biasa = cnt(catalog.biasa);
+    const mitos = cnt(KOLEKSI.mitos), legend = cnt(KOLEKSI.legend), secret = cnt(KOLEKSI.secret), fossil = cnt(KOLEKSI.fossil);
     const s = k => Number(stats[k] || 0);
     const defs = [
         { id: 'Pemancing Pertama', desc: 'Tangkap 1 spesies', cur: total, target: 1 },
         { id: 'Koleksi 10 Spesies', desc: 'Miliki 20 spesies berbeza', cur: total, target: 20 },
         { id: 'Galeri 30 Spesies', desc: 'Miliki 60 spesies berbeza', cur: total, target: 60 },
-        { id: 'Pemburu Rare', desc: 'Miliki 25 ikan rare', cur: rare, target: 25 },
-        { id: 'Juara Rare', desc: 'Miliki 50 ikan rare', cur: rare, target: 50 },
         { id: 'Pemilik Mitos', desc: 'Tangkap 1 ikan mitos', cur: mitos, target: 1 },
         { id: 'Kaki Mitos', desc: 'Miliki 5 ikan mitos', cur: mitos, target: 5 },
-        { id: 'Mitos Lengkap', desc: 'Lengkapkan semua ikan mitos', cur: mitos, target: (catalog.mitos || []).length || 1 },
-        { id: 'Album Biasa Lengkap', desc: 'Lengkapkan semua ikan biasa', cur: biasa, target: (catalog.biasa || []).length || 1 },
+        { id: 'Mitos Lengkap', desc: 'Lengkapkan koleksi mitos (10 terhad)', cur: mitos, target: KOLEKSI.mitos.length || 1 },
+        { id: 'Pemburu Secret', desc: 'Tangkap 1 ikan secret', cur: secret, target: 1 },
+        { id: 'Pemburu Fossil', desc: 'Tangkap 1 ikan fossil', cur: fossil, target: 1 },
+        { id: 'Legend Lengkap', desc: 'Lengkapkan koleksi legend (10 terhad)', cur: legend, target: KOLEKSI.legend.length || 1 },
         { id: 'Tukang Besi', desc: 'Tarik magnet 200 kali', cur: s('magnet_tarik'), target: 200 },
         { id: 'Harta Karun', desc: 'Jumpa 3 harta karun magnet', cur: s('magnet_treasure'), target: 3 },
         { id: 'Penjual Gambar', desc: 'Jual 20 barang guna gambar', cur: s('jual_total'), target: 20 },
