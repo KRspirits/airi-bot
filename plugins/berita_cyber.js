@@ -36,7 +36,7 @@ async function fetchTitles(url) {
 
 export default {
     name: 'berita_cyber',
-    alias: ['berita_cyber', 'cyber_news', 'cybernews'],
+    alias: ['berita_cyber'],
     category: 'berita',
     execute: async ({ sock, m }) => {
         const jid = m.key.remoteJid;

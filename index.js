@@ -1,4 +1,3 @@
-import { OFF_CMD } from './lib/arahanOff.js';
 import { catatMedia } from './lib/mediaSimpan.js';
 import { usingMongo } from './lib/store.js';
 import { catatLid, resolveJid, resolveAsync } from './lib/lidmap.js';
@@ -195,7 +194,6 @@ async function onMessage(m) {
 
     m.cmdTeks = teks; // teks arahan sebenar (balasan nombor dah ditukar kepada arahan)
     const parsed = parseCmd(teks, config.prefix);
-    if (parsed && OFF_CMD.has(parsed.cmd)) return sock.sendMessage(jid, { text: '🔒 Arahan ni dah ditutup. Taip `.menu` untuk senarai terkini.' }, { quoted: m });
     if (parsed) {
         console.log(`[CMD DETECTED] Mencari arahan: ".${parsed.cmd}"`);
         parsed.cmd = resolveAlias(parsed.cmd);

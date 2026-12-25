@@ -3,7 +3,7 @@ import { renderBankCard, bankTier } from '../lib/idcards.js';
 
 export default {
     name: 'balance',
-    alias: ['bal', 'duit', 'akaun', 'wallet'],
+    alias: ['bal'],
     execute: async ({ sock, m, user }) => {
         try {
             const jid = m.key.remoteJid;

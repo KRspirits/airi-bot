@@ -13,7 +13,7 @@ const genAI = new GoogleGenerativeAI((process.env.GEMINI_API_KEY || '').split(/[
 
 export default {
     name: 'airi_mega',
-    alias: ['airi', 'roast', 'puji', 'rayu', 'taksir', 'pantun_ai', 'buletin_cyber', 'misi'],
+    alias: ['airi', 'buletin_cyber', 'misi'],
     execute: async ({ sock, m, user, db }) => {
         try {
             const jid = m.key.remoteJid;

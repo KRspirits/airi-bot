@@ -2,7 +2,7 @@ import { PHONE_DEVICES } from '../lib/gamedata.js';
 
 export default {
     name: 'device',
-    alias: ['beli_phone', 'shop', 'beli_makanan', 'makan'],
+    alias: ['shop', 'makan'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';

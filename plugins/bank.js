@@ -1,6 +1,6 @@
 export default {
     name: 'dep',
-    alias: ['deposit', 'wd', 'withdraw'],
+    alias: ['wd'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';

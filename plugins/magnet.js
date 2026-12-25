@@ -10,8 +10,8 @@ export const MAGNET_TIERS = {
 const cooldownMagnet = new Map();
 
 export default {
-    name: 'baling_magnet',
-    alias: ['magnet', 'upgrade_magnet', 'jual_besi', 'buka_peti'],
+    name: 'magnet',
+    alias: ['magnet', 'upgrade_magnet', 'jual_besi'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const senderId = m.senderJid || m.key.participant || jid;

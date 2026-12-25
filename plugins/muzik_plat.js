@@ -125,8 +125,8 @@ export const VIP_PLATES = [
 ];
 
 export default {
-    name: 'teka_lagu',
-    alias: ['jawab', 'lelong_plat', 'beli_plat'],
+    name: 'lelong_plat',
+    alias: ['lelong_plat', 'beli_plat'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const senderJid = m.senderJid || m.key.participant || jid;

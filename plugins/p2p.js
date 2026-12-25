@@ -1,8 +1,8 @@
 const pasarP2P = []; // Memori pasaran semasa
 
 export default {
-    name: 'pasar_pemain',
-    alias: ['p2p', 'jual_market', 'beli_market'],
+    name: 'p2p',
+    alias: ['p2p'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const senderJid = m.senderJid || m.key.participant || jid;

@@ -59,8 +59,8 @@ function growPost(p) {
 }
 
 export default {
-    name: 'mod_malaysia',
-    alias: ['upload', 'feed', 'like', 'share', 'follow', 'claim'],
+    name: 'feed',
+    alias: ['feed'],
     category: 'mod',
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;

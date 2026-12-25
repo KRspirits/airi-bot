@@ -2,7 +2,7 @@ import { sasaranJid } from '../lib/target.js';
 import { resolveJid } from '../lib/lidmap.js';
 export default {
     name: 'komuniti',
-    alias: ['pantun', 'lumba_siput', 'santau'],
+    alias: ['santau'],
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
         const teks = m.message?.conversation || m.message?.extendedTextMessage?.text || '';

@@ -124,7 +124,7 @@ async function drawCard(list, nama, av = null) {
 
 export default {
     name: 'achievement',
-    alias: ['achievements', 'pencapaian', 'buku', 'buku_pencapaian'],
+    alias: ['buku'],
     category: 'pencapaian',
     execute: async ({ sock, m, db, args = [] }) => {
         const jid = m.key.remoteJid;
