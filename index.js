@@ -278,6 +278,11 @@ async function afterCommand({ m, jid, senderJid, senderName, cmd, action, before
 async function main() {
     // Setiap langkah dibungkus: kalau satu gagal, bot tetap cuba sambung WhatsApp (QR tetap keluar)
     try { await db.connect(); } catch (e) { console.error('[DB] gagal sambung:', e.message); }
+    // Reset sesi WhatsApp bila RESET_SESSION=1 (set dalam Environment Render). Buang RESET_SESSION lepas bot sambung.
+    if (process.env.RESET_SESSION === '1') {
+        try { await clearSession(db.isMongo()); console.log('[RESET] Sesi WhatsApp dipadam kerana RESET_SESSION=1. Scan QR semula.'); }
+        catch (e) { console.error('[RESET] gagal padam sesi:', e.message); }
+    }
     try { await initState(); } catch (e) { console.error('[STATE] gagal muat keadaan:', e.message); }
     try {
         const r = await loadPlugins(path.join(__dirname, 'plugins'));
