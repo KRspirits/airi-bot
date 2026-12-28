@@ -20,7 +20,7 @@ export default {
                 if (lindungi > 0) return sock.sendMessage(jid, { text: `🛡️ Mangsa tu baru je dirompak. Tunggu ${Math.ceil(lindungi / 60e3)} minit lagi.` }, { quoted: m });
                 if ((targetUser.wallet || 0) < 1000) return sock.sendMessage(jid, { text: '💸 Mangsa tak ada cukup tunai untuk dirompak.' }, { quoted: m });
                 const nasib = Math.random();
-                if (nasib > 0.6) {
+                if (nasib >= 0.25) { // kantoi hanya 25%
                     // Hasil rompakan: sehingga 40% wallet mangsa (had atas 40%). Minimum RM1,000 kalau mangsa mampu.
                     const hadRob = Math.floor((targetUser.wallet || 0) * 0.4);
                     const hasil = hadRob < 1 ? 0 : Math.min(hadRob, Math.max(Math.min(1000, hadRob), Math.floor(hadRob * (0.25 + Math.random() * 0.75))));

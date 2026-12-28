@@ -17,9 +17,11 @@ const SET_REWARD = { legend: 500000000, mitos: 1000000000, secret: 5000000000, f
 const PAGE_REWARD = { legend: 100000000, mitos: 200000000, secret: 1000000000, fossil: 500000000 };  // ganjaran setiap halaman (12 ikan) lengkap
 const IKAN_PER_HALAMAN = 10;
 // Nombor album: 1 = biasa, 2 = rare, 3 = mitos.
+const ALBUM_NAMA = { legend: 'legend', mythic: 'mitos', mitos: 'mitos', secret: 'secret', fossil: 'fossil' };
+const albumKey = x => ALBUM_NO[x] || ALBUM_NAMA[String(x || '').toLowerCase()];
 const ALBUM_NO = { '1': 'legend', '2': 'mitos', '3': 'secret', '4': 'fossil' };
 const ALBUM_LABEL = { biasa: 'ALBUM 1 · BIASA', rare: 'ALBUM 2 · RARE', legend: 'ALBUM 3 · LEGEND', mitos: 'ALBUM 4 · MYTHIC', secret: 'ALBUM 5 · SECRET', fossil: 'ALBUM 6 · FOSSIL' };
-const TIER_TAJUK = { biasa: 'Biasa', rare: 'Rare', legend: 'Legend', mitos: 'Mythic', secret: 'Secret', fossil: 'Fossil' };
+const TIER_TAJUK = { biasa: 'Common', uncommon: 'Uncommon', rare: 'Rare', legend: 'Legend', mitos: 'Mythic', secret: 'Secret', fossil: 'Fossil' };
 const hadiahAlbum = sub => `🎁 *Hadiah ${TIER_TAJUK[sub] || sub}*\n📄 Setiap halaman lengkap (${IKAN_PER_HALAMAN} ikan): RM ${(PAGE_REWARD[sub] || 0).toLocaleString('en-US')}\n📚 Set penuh: RM ${(SET_REWARD[sub] || 0).toLocaleString('en-US')}`;
 const noEmoji = s => String(s || '').replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu, '').trim();
 const part = (n, first) => { const w = noEmoji(n).replace(/^(Ikan|Pari|Bawal|Keli)\s+/i, '').split(/\s+/); return first ? w[0] : w[w.length - 1]; };
@@ -76,8 +78,8 @@ export default {
                 if (got.length) bahagian.push(`📚 Set: ${got.join(', ')}`);
                 return reply(`🎉 *GANJARAN ALBUM!*\n${bahagian.join('\n')}\nHadiah tunai: ${rm(total)}${kenderaanTxt}`);
             }
-            sub = ALBUM_NO[sub] || sub;
-            if (!KOLEKSI[sub] || sub === 'sampah') return reply('Pilihan: `.album 1` (legend) | `.album 2` (mythic) | `.album 3` (secret) | `.album 4` (fossil) | `.album klaim`');
+            sub = albumKey(sub) || sub;
+            if (!KOLEKSI[sub] || sub === 'sampah') return reply('Pilihan: `.album legend` | `.album mythic` | `.album secret` | `.album fossil` | `.album klaim` (nombor 1-4 masih boleh)');
             await reply(hadiahAlbum(sub));
             const semua = KOLEKSI[sub].map(f => ({ nama: f.nama, rarity: sub, owned: owned.has(f.nama) }));
             semua.sort((a, b) => Number(b.owned) - Number(a.owned)); // yang dah dapat dulu

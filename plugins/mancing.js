@@ -49,42 +49,42 @@ const SAMPAH = [
 ];
 
 const IKAN_BIASA = [
-    { nama: 'Ikan Bilis 🐟', harga: 1000, buff: 'Tiada' }, { nama: 'Ikan Tamban 🐟', harga: 1120, buff: 'Tiada' },
-    { nama: 'Siput Sedut 🐚', harga: 1250, buff: 'Tiada' }, { nama: 'Ikan Siakap 🐟', harga: 1380, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu 🐟', harga: 1500, buff: 'Tiada' }, { nama: 'Ikan Tamban Sisik 🐟', harga: 1630, buff: 'Tiada' },
-    { nama: 'Ikan Siakap Putih 🐟', harga: 1760, buff: 'Tiada' }, { nama: 'Ikan Kembung 🐟', harga: 1880, buff: 'Tiada' },
-    { nama: 'Ikan Selar Kuning 🐟', harga: 2010, buff: 'Tiada' }, { nama: 'Ikan Keli 🐟', harga: 2140, buff: 'Tiada' },
-    { nama: 'Ikan Gelama 🐟', harga: 2260, buff: 'Tiada' }, { nama: 'Ikan Kerapu Hitam 🐟', harga: 2390, buff: 'Tiada' },
-    { nama: 'Ikan Merah Sumbo 🐟', harga: 2520, buff: 'Tiada' }, { nama: 'Ikan Kerapu Gelama 🐟', harga: 2640, buff: 'Tiada' },
-    { nama: 'Ikan Baung 🐟', harga: 2770, buff: 'Tiada' }, { nama: 'Ikan Cencaru 🐟', harga: 2900, buff: 'Tiada' },
-    { nama: 'Ikan Kerisi 🐟', harga: 3020, buff: 'Tiada' }, { nama: 'Sotong Katak 🦑', harga: 3150, buff: 'Tiada' },
-    { nama: 'Ikan Kedera 🐟', harga: 3280, buff: 'Tiada' }, { nama: 'Ikan Merah 🐟', harga: 3400, buff: 'Tiada' },
-    { nama: 'Ketam Bakau 🦀', harga: 3530, buff: 'Tiada' }, { nama: 'Ikan Pari 🐡', harga: 3660, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu Harimau 🐟', harga: 3780, buff: 'Tiada' }, { nama: 'Ikan Belanak 🐟', harga: 3910, buff: 'Tiada' },
-    { nama: 'Ikan Siakap Batu 🐟', harga: 4040, buff: 'Tiada' }, { nama: 'Ikan Gelama Papan 🐟', harga: 4160, buff: 'Tiada' },
-    { nama: 'Ikan Merah Pucat 🐟', harga: 4290, buff: 'Tiada' }, { nama: 'Ikan Haruan 🐟', harga: 4420, buff: 'Tiada' },
-    { nama: 'Ikan Mabong 🐟', harga: 4540, buff: 'Tiada' }, { nama: 'Ikan Patin 🐟', harga: 4670, buff: 'Tiada' },
-    { nama: 'Ikan Aya / Tongkol 🐟', harga: 4800, buff: 'Tiada' }, { nama: 'Ikan Bawal Putih 🐟', harga: 4930, buff: 'Tiada' },
-    { nama: 'Ikan Tongkol Hitam 🐟', harga: 5050, buff: 'Tiada' }, { nama: 'Ikan Bawal 🐟', harga: 5180, buff: 'Tiada' },
-    { nama: 'Ikan Bawal Tambak 🐟', harga: 5310, buff: 'Tiada' }, { nama: 'Ikan Belanak Putih 🐟', harga: 5430, buff: 'Tiada' },
-    { nama: 'Ikan Tilapia Hitam 🐟', harga: 5560, buff: 'Tiada' }, { nama: 'Ikan Tenggiri 🐟', harga: 5690, buff: 'Tiada' },
-    { nama: 'Ikan Tilapia 🐟', harga: 5810, buff: 'Tiada' }, { nama: 'Ketam Nipah 🦀', harga: 5940, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu Sunoh 🐟', harga: 6070, buff: 'Tiada' }, { nama: 'Ikan Kerapu Bara 🐟', harga: 6190, buff: 'Tiada' },
-    { nama: 'Ikan Toman Bunga 🐟', harga: 6320, buff: 'Tiada' }, { nama: 'Ikan Bujuk 🐟', harga: 6450, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu Merah 🐟', harga: 6570, buff: 'Tiada' }, { nama: 'Ikan Jenahak 🐟', harga: 6700, buff: 'Tiada' },
-    { nama: 'Ikan Toman 🐟', harga: 6830, buff: 'Tiada' }, { nama: 'Ikan Alu-Alu 🐟', harga: 6950, buff: 'Tiada' },
-    { nama: 'Ikan Todak 🐟', harga: 7080, buff: 'Tiada' }, { nama: 'Ikan Pari Ketuka 🐡', harga: 7210, buff: 'Tiada' },
-    { nama: 'Sotong 🦑', harga: 7330, buff: 'Tiada' }, { nama: 'Sotong Kurita 🦑', harga: 7460, buff: 'Tiada' },
-    { nama: 'Ketam Bunga 🦀', harga: 7590, buff: 'Tiada' }, { nama: 'Udang 🦐', harga: 7710, buff: 'Tiada' },
-    { nama: 'Siput Balitong 🐚', harga: 7840, buff: 'Tiada' }, { nama: 'Kupang 🐚', harga: 7970, buff: 'Tiada' },
-    { nama: 'Ikan Bawal Emas 🐟', harga: 8090, buff: 'Tiada' }, { nama: 'Ikan Terubok Kecil 🐟', harga: 8220, buff: 'Tiada' },
-    { nama: 'Ikan Pelitup 🐟', harga: 8350, buff: 'Tiada' }, { nama: 'Ikan Sebarau 🐟', harga: 8470, buff: 'Tiada' },
-    { nama: 'Ikan Lampam 🐟', harga: 8600, buff: 'Tiada' }, { nama: 'Ikan Tembakul 🐟', harga: 8730, buff: 'Tiada' },
-    { nama: 'Ikan Kaci 🐟', harga: 8850, buff: 'Tiada' }, { nama: 'Ikan Kerapu Kecil 🐟', harga: 8980, buff: 'Tiada' },
-    { nama: 'Ikan Pedang Kecil 🐟', harga: 9110, buff: 'Tiada' }, { nama: 'Ikan Bawal Hijau 🐟', harga: 9230, buff: 'Tiada' },
-    { nama: 'Ikan Keli Kecil 🐟', harga: 9360, buff: 'Tiada' }, { nama: 'Ikan Sembilang Kecil 🐟', harga: 9490, buff: 'Tiada' },
-    { nama: 'Ikan Parang 🐟', harga: 9620, buff: 'Tiada' }, { nama: 'Ikan Pinjal 🐟', harga: 9740, buff: 'Tiada' },
-    { nama: 'Ikan Torpedo 🐟', harga: 9870, buff: 'Tiada' }, { nama: 'Sotong Kecil 🦑', harga: 10000, buff: 'Tiada' },
+    { nama: 'Ikan Bilis 🐟', harga: 1000, buff: 'Tiada' }, { nama: 'Ikan Tamban 🐟', harga: 2000, buff: 'Tiada' },
+    { nama: 'Siput Sedut 🐚', harga: 2000, buff: 'Tiada' }, { nama: 'Ikan Siakap 🐟', harga: 3000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu 🐟', harga: 4000, buff: 'Tiada' }, { nama: 'Ikan Tamban Sisik 🐟', harga: 4000, buff: 'Tiada' },
+    { nama: 'Ikan Siakap Putih 🐟', harga: 5000, buff: 'Tiada' }, { nama: 'Ikan Kembung 🐟', harga: 6000, buff: 'Tiada' },
+    { nama: 'Ikan Selar Kuning 🐟', harga: 7000, buff: 'Tiada' }, { nama: 'Ikan Keli 🐟', harga: 7000, buff: 'Tiada' },
+    { nama: 'Ikan Gelama 🐟', harga: 8000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Hitam 🐟', harga: 9000, buff: 'Tiada' },
+    { nama: 'Ikan Merah Sumbo 🐟', harga: 9000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Gelama 🐟', harga: 10000, buff: 'Tiada' },
+    { nama: 'Ikan Baung 🐟', harga: 11000, buff: 'Tiada' }, { nama: 'Ikan Cencaru 🐟', harga: 11000, buff: 'Tiada' },
+    { nama: 'Ikan Kerisi 🐟', harga: 12000, buff: 'Tiada' }, { nama: 'Sotong Katak 🦑', harga: 13000, buff: 'Tiada' },
+    { nama: 'Ikan Kedera 🐟', harga: 13000, buff: 'Tiada' }, { nama: 'Ikan Merah 🐟', harga: 14000, buff: 'Tiada' },
+    { nama: 'Ketam Bakau 🦀', harga: 15000, buff: 'Tiada' }, { nama: 'Ikan Pari 🐡', harga: 15000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Harimau 🐟', harga: 16000, buff: 'Tiada' }, { nama: 'Ikan Belanak 🐟', harga: 17000, buff: 'Tiada' },
+    { nama: 'Ikan Siakap Batu 🐟', harga: 18000, buff: 'Tiada' }, { nama: 'Ikan Gelama Papan 🐟', harga: 18000, buff: 'Tiada' },
+    { nama: 'Ikan Merah Pucat 🐟', harga: 19000, buff: 'Tiada' }, { nama: 'Ikan Haruan 🐟', harga: 20000, buff: 'Tiada' },
+    { nama: 'Ikan Mabong 🐟', harga: 20000, buff: 'Tiada' }, { nama: 'Ikan Patin 🐟', harga: 21000, buff: 'Tiada' },
+    { nama: 'Ikan Aya / Tongkol 🐟', harga: 22000, buff: 'Tiada' }, { nama: 'Ikan Bawal Putih 🐟', harga: 22000, buff: 'Tiada' },
+    { nama: 'Ikan Tongkol Hitam 🐟', harga: 23000, buff: 'Tiada' }, { nama: 'Ikan Bawal 🐟', harga: 24000, buff: 'Tiada' },
+    { nama: 'Ikan Bawal Tambak 🐟', harga: 24000, buff: 'Tiada' }, { nama: 'Ikan Belanak Putih 🐟', harga: 25000, buff: 'Tiada' },
+    { nama: 'Ikan Tilapia Hitam 🐟', harga: 26000, buff: 'Tiada' }, { nama: 'Ikan Tenggiri 🐟', harga: 27000, buff: 'Tiada' },
+    { nama: 'Ikan Tilapia 🐟', harga: 27000, buff: 'Tiada' }, { nama: 'Ketam Nipah 🦀', harga: 28000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Sunoh 🐟', harga: 29000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Bara 🐟', harga: 29000, buff: 'Tiada' },
+    { nama: 'Ikan Toman Bunga 🐟', harga: 30000, buff: 'Tiada' }, { nama: 'Ikan Bujuk 🐟', harga: 31000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Merah 🐟', harga: 31000, buff: 'Tiada' }, { nama: 'Ikan Jenahak 🐟', harga: 32000, buff: 'Tiada' },
+    { nama: 'Ikan Toman 🐟', harga: 33000, buff: 'Tiada' }, { nama: 'Ikan Alu-Alu 🐟', harga: 33000, buff: 'Tiada' },
+    { nama: 'Ikan Todak 🐟', harga: 34000, buff: 'Tiada' }, { nama: 'Ikan Pari Ketuka 🐡', harga: 35000, buff: 'Tiada' },
+    { nama: 'Sotong 🦑', harga: 36000, buff: 'Tiada' }, { nama: 'Sotong Kurita 🦑', harga: 36000, buff: 'Tiada' },
+    { nama: 'Ketam Bunga 🦀', harga: 37000, buff: 'Tiada' }, { nama: 'Udang 🦐', harga: 38000, buff: 'Tiada' },
+    { nama: 'Siput Balitong 🐚', harga: 38000, buff: 'Tiada' }, { nama: 'Kupang 🐚', harga: 39000, buff: 'Tiada' },
+    { nama: 'Ikan Bawal Emas 🐟', harga: 40000, buff: 'Tiada' }, { nama: 'Ikan Terubok Kecil 🐟', harga: 40000, buff: 'Tiada' },
+    { nama: 'Ikan Pelitup 🐟', harga: 41000, buff: 'Tiada' }, { nama: 'Ikan Sebarau 🐟', harga: 42000, buff: 'Tiada' },
+    { nama: 'Ikan Lampam 🐟', harga: 42000, buff: 'Tiada' }, { nama: 'Ikan Tembakul 🐟', harga: 43000, buff: 'Tiada' },
+    { nama: 'Ikan Kaci 🐟', harga: 44000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Kecil 🐟', harga: 44000, buff: 'Tiada' },
+    { nama: 'Ikan Pedang Kecil 🐟', harga: 45000, buff: 'Tiada' }, { nama: 'Ikan Bawal Hijau 🐟', harga: 46000, buff: 'Tiada' },
+    { nama: 'Ikan Keli Kecil 🐟', harga: 47000, buff: 'Tiada' }, { nama: 'Ikan Sembilang Kecil 🐟', harga: 47000, buff: 'Tiada' },
+    { nama: 'Ikan Parang 🐟', harga: 48000, buff: 'Tiada' }, { nama: 'Ikan Pinjal 🐟', harga: 49000, buff: 'Tiada' },
+    { nama: 'Ikan Torpedo 🐟', harga: 49000, buff: 'Tiada' }, { nama: 'Sotong Kecil 🦑', harga: 50000, buff: 'Tiada' },
 ];
 
 const IKAN_RARE = [
@@ -217,31 +217,59 @@ export const IKAN_SECRET = [
 ];
 
 export const IKAN_FOSSIL = [
-    { nama: 'Ikan Trilobit Purba', harga: 50000000, buff: 'Tiada' }, { nama: 'Ikan Ammonit Batu', harga: 51020000, buff: 'Tiada' },
-    { nama: 'Ikan Coelacanth Lama', harga: 52040000, buff: 'Tiada' }, { nama: 'Ikan Zirah Purba', harga: 53060000, buff: 'Tiada' },
-    { nama: 'Ikan Hiu Purba Berduri', harga: 54080000, buff: 'Tiada' }, { nama: 'Ikan Bersisik Batu Kapur', harga: 55100000, buff: 'Tiada' },
-    { nama: 'Ikan Tulang Fosil', harga: 5660000, buff: 'Tiada' }, { nama: 'Ketam Purba Berbatu', harga: 57140000, buff: 'Tiada' },
-    { nama: 'Udang Purba Fosil', harga: 58160000, buff: 'Tiada' }, { nama: 'Ikan Kura Purba Bersisik', harga: 59180000, buff: 'Tiada' },
-    { nama: 'Ikan Gigi Pedang Purba', harga: 60200000, buff: 'Tiada' }, { nama: 'Ikan Pari Batu Lama', harga: 61220000, buff: 'Tiada' },
-    { nama: 'Ikan Sisik Amber', harga: 62240000, buff: 'Tiada' }, { nama: 'Ikan Resin Purba', harga: 63270000, buff: 'Tiada' },
-    { nama: 'Ikan Bersisik Karang Lama', harga: 64290000, buff: 'Tiada' }, { nama: 'Ikan Lumpur Purba', harga: 65310000, buff: 'Tiada' },
-    { nama: 'Ikan Rahang Besi Purba', harga: 66330000, buff: 'Tiada' }, { nama: 'Ikan Batu Berkilau', harga: 67350000, buff: 'Tiada' },
-    { nama: 'Ikan Sirip Fosil Hijau', harga: 68370000, buff: 'Tiada' }, { nama: 'Ikan Purba Bertanduk', harga: 69390000, buff: 'Tiada' },
-    { nama: 'Ikan Ammonit Emas', harga: 70410000, buff: 'Tiada' }, { nama: 'Ikan Gerigi Purba', harga: 71430000, buff: 'Tiada' },
-    { nama: 'Ikan Batu Samudera Lama', harga: 72450000, buff: 'Tiada' }, { nama: 'Ikan Kristal Purba', harga: 73470000, buff: 'Tiada' },
+    { nama: 'Ikan Tulang Fosil', harga: 50000000, buff: 'Tiada' }, { nama: 'Ikan Trilobit Purba', harga: 51020000, buff: 'Tiada' },
+    { nama: 'Ikan Ammonit Batu', harga: 52041000, buff: 'Tiada' }, { nama: 'Ikan Coelacanth Lama', harga: 53061000, buff: 'Tiada' },
+    { nama: 'Ikan Zirah Purba', harga: 54082000, buff: 'Tiada' }, { nama: 'Ikan Hiu Purba Berduri', harga: 55102000, buff: 'Tiada' },
+    { nama: 'Ikan Bersisik Batu Kapur', harga: 56122000, buff: 'Tiada' }, { nama: 'Ketam Purba Berbatu', harga: 57143000, buff: 'Tiada' },
+    { nama: 'Udang Purba Fosil', harga: 58163000, buff: 'Tiada' }, { nama: 'Ikan Kura Purba Bersisik', harga: 59184000, buff: 'Tiada' },
+    { nama: 'Ikan Gigi Pedang Purba', harga: 60204000, buff: 'Tiada' }, { nama: 'Ikan Pari Batu Lama', harga: 61224000, buff: 'Tiada' },
+    { nama: 'Ikan Sisik Amber', harga: 62245000, buff: 'Tiada' }, { nama: 'Ikan Resin Purba', harga: 63265000, buff: 'Tiada' },
+    { nama: 'Ikan Bersisik Karang Lama', harga: 64286000, buff: 'Tiada' }, { nama: 'Ikan Lumpur Purba', harga: 65306000, buff: 'Tiada' },
+    { nama: 'Ikan Rahang Besi Purba', harga: 66327000, buff: 'Tiada' }, { nama: 'Ikan Batu Berkilau', harga: 67347000, buff: 'Tiada' },
+    { nama: 'Ikan Sirip Fosil Hijau', harga: 68367000, buff: 'Tiada' }, { nama: 'Ikan Purba Bertanduk', harga: 69388000, buff: 'Tiada' },
+    { nama: 'Ikan Ammonit Emas', harga: 70408000, buff: 'Tiada' }, { nama: 'Ikan Gerigi Purba', harga: 71429000, buff: 'Tiada' },
+    { nama: 'Ikan Batu Samudera Lama', harga: 72449000, buff: 'Tiada' }, { nama: 'Ikan Kristal Purba', harga: 73469000, buff: 'Tiada' },
     { nama: 'Ikan Telur Batu', harga: 74490000, buff: 'Tiada' }, { nama: 'Ikan Purba Bertatah', harga: 75510000, buff: 'Tiada' },
-    { nama: 'Ikan Sisik Karbon', harga: 76530000, buff: 'Tiada' }, { nama: 'Ikan Tapak Purba', harga: 77550000, buff: 'Tiada' },
-    { nama: 'Ikan Garis Batu', harga: 78570000, buff: 'Tiada' }, { nama: 'Ikan Purba Berlumut', harga: 79590000, buff: 'Tiada' },
-    { nama: 'Ikan Tanduk Batu', harga: 80610000, buff: 'Tiada' }, { nama: 'Ikan Lipan Purba', harga: 81630000, buff: 'Tiada' },
-    { nama: 'Ikan Kelawar Fosil', harga: 82650000, buff: 'Tiada' }, { nama: 'Ikan Sirip Tulang', harga: 83670000, buff: 'Tiada' },
-    { nama: 'Ikan Serpihan Purba', harga: 84690000, buff: 'Tiada' }, { nama: 'Ikan Batu Zamrud Lama', harga: 85710000, buff: 'Tiada' },
-    { nama: 'Ikan Batu Jet Hitam', harga: 86730000, buff: 'Tiada' }, { nama: 'Ikan Pari Purba Berbatu', harga: 87760000, buff: 'Tiada' },
-    { nama: 'Ikan Bunga Fosil', harga: 88780000, buff: 'Tiada' }, { nama: 'Ikan Purba Berukir', harga: 89800000, buff: 'Tiada' },
-    { nama: 'Ikan Gelombang Batu', harga: 90820000, buff: 'Tiada' }, { nama: 'Ikan Purba Berlapis', harga: 91840000, buff: 'Tiada' },
-    { nama: 'Ikan Cangkerang Purba', harga: 92860000, buff: 'Tiada' }, { nama: 'Ikan Purba Berkilau Pasir', harga: 93880000, buff: 'Tiada' },
-    { nama: 'Ikan Batu Pasir Lama', harga: 94900000, buff: 'Tiada' }, { nama: 'Ikan Purba Bersayap', harga: 95920000, buff: 'Tiada' },
-    { nama: 'Ikan Lumut Fosil', harga: 96940000, buff: 'Tiada' }, { nama: 'Ikan Kerangka Purba', harga: 97960000, buff: 'Tiada' },
+    { nama: 'Ikan Sisik Karbon', harga: 76531000, buff: 'Tiada' }, { nama: 'Ikan Tapak Purba', harga: 77551000, buff: 'Tiada' },
+    { nama: 'Ikan Garis Batu', harga: 78571000, buff: 'Tiada' }, { nama: 'Ikan Purba Berlumut', harga: 79592000, buff: 'Tiada' },
+    { nama: 'Ikan Tanduk Batu', harga: 80612000, buff: 'Tiada' }, { nama: 'Ikan Lipan Purba', harga: 81633000, buff: 'Tiada' },
+    { nama: 'Ikan Kelawar Fosil', harga: 82653000, buff: 'Tiada' }, { nama: 'Ikan Sirip Tulang', harga: 83673000, buff: 'Tiada' },
+    { nama: 'Ikan Serpihan Purba', harga: 84694000, buff: 'Tiada' }, { nama: 'Ikan Batu Zamrud Lama', harga: 85714000, buff: 'Tiada' },
+    { nama: 'Ikan Batu Jet Hitam', harga: 86735000, buff: 'Tiada' }, { nama: 'Ikan Pari Purba Berbatu', harga: 87755000, buff: 'Tiada' },
+    { nama: 'Ikan Bunga Fosil', harga: 88776000, buff: 'Tiada' }, { nama: 'Ikan Purba Berukir', harga: 89796000, buff: 'Tiada' },
+    { nama: 'Ikan Gelombang Batu', harga: 90816000, buff: 'Tiada' }, { nama: 'Ikan Purba Berlapis', harga: 91837000, buff: 'Tiada' },
+    { nama: 'Ikan Cangkerang Purba', harga: 92857000, buff: 'Tiada' }, { nama: 'Ikan Purba Berkilau Pasir', harga: 93878000, buff: 'Tiada' },
+    { nama: 'Ikan Batu Pasir Lama', harga: 94898000, buff: 'Tiada' }, { nama: 'Ikan Purba Bersayap', harga: 95918000, buff: 'Tiada' },
+    { nama: 'Ikan Lumut Fosil', harga: 96939000, buff: 'Tiada' }, { nama: 'Ikan Kerangka Purba', harga: 97959000, buff: 'Tiada' },
     { nama: 'Ikan Mata Batu', harga: 98980000, buff: 'Tiada' }, { nama: 'Ikan Purba Tanpa Nama', harga: 100000000, buff: 'Tiada' },
+];
+
+export const IKAN_UNCOMMON = [
+    { nama: 'Ikan Sotong Hijau Lumut', harga: 50000, buff: 'Tiada' }, { nama: 'Ikan Layang Pandan', harga: 51000, buff: 'Tiada' },
+    { nama: 'Ikan Puyu Hijau', harga: 52000, buff: 'Tiada' }, { nama: 'Ikan Kerisi Daun', harga: 53000, buff: 'Tiada' },
+    { nama: 'Ikan Belanak Zamrud', harga: 54000, buff: 'Tiada' }, { nama: 'Ikan Cencaru Hijau', harga: 55000, buff: 'Tiada' },
+    { nama: 'Ikan Tenggiri Daun', harga: 56000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Lumut', harga: 57000, buff: 'Tiada' },
+    { nama: 'Ikan Bawal Pucuk', harga: 58000, buff: 'Tiada' }, { nama: 'Ikan Kembung Hijau', harga: 59000, buff: 'Tiada' },
+    { nama: 'Ikan Selar Zamrud', harga: 60000, buff: 'Tiada' }, { nama: 'Ikan Sebelah Lumut', harga: 61000, buff: 'Tiada' },
+    { nama: 'Ikan Pari Pandan', harga: 62000, buff: 'Tiada' }, { nama: 'Ikan Keli Lumut', harga: 63000, buff: 'Tiada' },
+    { nama: 'Ikan Haruan Hijau', harga: 64000, buff: 'Tiada' }, { nama: 'Ikan Tilapia Daun', harga: 65000, buff: 'Tiada' },
+    { nama: 'Ikan Toman Zamrud', harga: 66000, buff: 'Tiada' }, { nama: 'Ikan Jenahak Pucuk', harga: 67000, buff: 'Tiada' },
+    { nama: 'Ikan Siakap Daun', harga: 68000, buff: 'Tiada' }, { nama: 'Ikan Gelama Hijau', harga: 69000, buff: 'Tiada' },
+    { nama: 'Ikan Mabong Lumut', harga: 70000, buff: 'Tiada' }, { nama: 'Ikan Tamban Pandan', harga: 71000, buff: 'Tiada' },
+    { nama: 'Ikan Bilis Zamrud', harga: 72000, buff: 'Tiada' }, { nama: 'Ikan Patin Pucuk', harga: 73000, buff: 'Tiada' },
+    { nama: 'Ikan Kedera Hijau', harga: 74000, buff: 'Tiada' }, { nama: 'Ikan Bujuk Lumut', harga: 76000, buff: 'Tiada' },
+    { nama: 'Ikan Alu-Alu Daun', harga: 77000, buff: 'Tiada' }, { nama: 'Ikan Todak Zamrud', harga: 78000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Pandan', harga: 79000, buff: 'Tiada' }, { nama: 'Ikan Merah Pucuk', harga: 80000, buff: 'Tiada' },
+    { nama: 'Ikan Kerisi Lumut', harga: 81000, buff: 'Tiada' }, { nama: 'Ikan Bawal Zamrud', harga: 82000, buff: 'Tiada' },
+    { nama: 'Ikan Kembung Pucuk', harga: 83000, buff: 'Tiada' }, { nama: 'Ikan Selar Lumut', harga: 84000, buff: 'Tiada' },
+    { nama: 'Ikan Tenggiri Pandan', harga: 85000, buff: 'Tiada' }, { nama: 'Ikan Keli Zamrud', harga: 86000, buff: 'Tiada' },
+    { nama: 'Ikan Sembilang Daun', harga: 87000, buff: 'Tiada' }, { nama: 'Ikan Parang Lumut', harga: 88000, buff: 'Tiada' },
+    { nama: 'Ikan Pinjal Hijau', harga: 89000, buff: 'Tiada' }, { nama: 'Ikan Lampam Pandan', harga: 90000, buff: 'Tiada' },
+    { nama: 'Ikan Sebarau Pucuk', harga: 91000, buff: 'Tiada' }, { nama: 'Ikan Kaci Zamrud', harga: 92000, buff: 'Tiada' },
+    { nama: 'Ikan Tembakul Lumut', harga: 93000, buff: 'Tiada' }, { nama: 'Ikan Pelitup Daun', harga: 94000, buff: 'Tiada' },
+    { nama: 'Ikan Terubok Hijau', harga: 95000, buff: 'Tiada' }, { nama: 'Ikan Udang Pandan', harga: 96000, buff: 'Tiada' },
+    { nama: 'Ketam Lumut Hijau', harga: 97000, buff: 'Tiada' }, { nama: 'Ketam Daun Zamrud', harga: 98000, buff: 'Tiada' },
+    { nama: 'Sotong Pandan', harga: 99000, buff: 'Tiada' }, { nama: 'Udang Lumut Zamrud', harga: 100000, buff: 'Tiada' },
 ];
 
 export default {
@@ -345,19 +373,22 @@ export default {
                 const T_SECRET = T_FOSSIL + 0.002 + rodLuck * 0.02 + akuSecret;
                 const T_MITOS = T_SECRET + 0.008 + tide + Math.min(0.01, bufMitos); // luck mythic max +1%
                 const T_LEGEND = T_MITOS + 0.03 + rodLuck * 0.3 + akuLegend + umpanBonus * 0.05;
-                const T_RARE = T_LEGEND + 0.18 + rareBuf;
-                const T_BIASA = T_RARE + 0.65;
+                const T_RARE = T_LEGEND + 0.12 + rareBuf + rodLuck * 0.1;
+                const T_UNCOMMON = T_RARE + 0.20;
+                const T_BIASA = T_UNCOMMON + 0.44;
                 if (rng < T_FOSSIL) { rarity = 'fossil'; ikanDapat = pilih(IKAN_FOSSIL); }
                 else if (rng < T_SECRET) { rarity = 'secret'; ikanDapat = pilih(IKAN_SECRET); }
                 else if (rng < T_MITOS) { rarity = 'mitos'; ikanDapat = pilih(IKAN_MITOS); }
                 else if (rng < T_LEGEND) { rarity = 'legend'; ikanDapat = pilih(IKAN_LEGEND); }
                 else if (rng < T_RARE) { rarity = 'rare'; ikanDapat = pilih(IKAN_RARE); }
+                else if (rng < T_UNCOMMON) { rarity = 'uncommon'; ikanDapat = pilih(IKAN_UNCOMMON); }
                 else if (rng < T_BIASA) { rarity = 'biasa'; ikanDapat = pilih(IKAN_BIASA); }
                 else { rarity = 'sampah'; ikanDapat = pilih(SAMPAH); }
 
                 ikanDapat = { ...ikanDapat, rarity, harga: Math.round(ikanDapat.harga * penggandaMancing(user)) };
                 (pData.dex ||= {})[ikanDapat.nama] = true;
-                beriXp(user, rarity === 'fossil' ? 150 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
+                if (rarity === 'secret' || rarity === 'fossil') { user.stats = user.stats || {}; user.stats.season_rare = (user.stats.season_rare || 0) + 1; } // progres task season
+                beriXp(user, rarity === 'fossil' ? 150 : rarity === 'uncommon' ? 8 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
                 pData.tong_ikan.push(ikanDapat);
                 catatSejarah(pData, ikanDapat, rarity);
                 try {
@@ -419,14 +450,14 @@ if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] 
                 for (let i = 0; i < jumlahTangkapan; i++) {
                     const rngJala = Math.random();
                     // Drop rate Hardcore untuk Jala
-                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + (pData.rod?.buff_luck || 0) * 0.02 + (pData.akuarium?.luck_secret || 0), jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + (pData.rod?.buff_luck || 0) * 0.3 + (pData.akuarium?.luck_legend || 0), jRare = jLegend + 0.18 + Math.min(0.02, pData.jala.bonus_rare || 0), jBiasa = jRare + 0.65;
+                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + (pData.rod?.buff_luck || 0) * 0.02 + (pData.akuarium?.luck_secret || 0), jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + (pData.rod?.buff_luck || 0) * 0.3 + (pData.akuarium?.luck_legend || 0), jRare = jLegend + 0.12 + Math.min(0.02, pData.jala.bonus_rare || 0) + (pData.rod?.buff_luck || 0) * 0.1, jUncommon = jRare + 0.20, jBiasa = jUncommon + 0.44;
                     let tangkapan = rngJala < jFossil ? IKAN_FOSSIL[Math.floor(Math.random() * IKAN_FOSSIL.length)] : rngJala < jSecret ? IKAN_SECRET[Math.floor(Math.random() * IKAN_SECRET.length)] :
                                     rngJala < jMitos ? IKAN_MITOS[Math.floor(Math.random() * IKAN_MITOS.length)] :
                                     rngJala < jLegend ? IKAN_LEGEND[Math.floor(Math.random() * IKAN_LEGEND.length)] :
                                     rngJala < jRare ? IKAN_RARE[Math.floor(Math.random() * IKAN_RARE.length)] :
-                                    rngJala < jBiasa ? IKAN_BIASA[Math.floor(Math.random() * IKAN_BIASA.length)] : SAMPAH[Math.floor(Math.random() * SAMPAH.length)];
+                                    rngJala < jUncommon ? IKAN_UNCOMMON[Math.floor(Math.random() * IKAN_UNCOMMON.length)] : rngJala < jBiasa ? IKAN_BIASA[Math.floor(Math.random() * IKAN_BIASA.length)] : SAMPAH[Math.floor(Math.random() * SAMPAH.length)];
 
-                    const rarJala = IKAN_FOSSIL.includes(tangkapan) ? 'fossil' : IKAN_SECRET.includes(tangkapan) ? 'secret' : IKAN_MITOS.includes(tangkapan) ? 'mitos' : IKAN_LEGEND.includes(tangkapan) ? 'legend' : IKAN_RARE.includes(tangkapan) ? 'rare' : SAMPAH.includes(tangkapan) ? 'sampah' : 'biasa';
+                    const rarJala = IKAN_FOSSIL.includes(tangkapan) ? 'fossil' : IKAN_SECRET.includes(tangkapan) ? 'secret' : IKAN_MITOS.includes(tangkapan) ? 'mitos' : IKAN_LEGEND.includes(tangkapan) ? 'legend' : IKAN_RARE.includes(tangkapan) ? 'rare' : IKAN_UNCOMMON.includes(tangkapan) ? 'uncommon' : SAMPAH.includes(tangkapan) ? 'sampah' : 'biasa';
                     tangkapan = { ...tangkapan, rarity: rarJala, harga: Math.round(tangkapan.harga * penggandaJala(user)) };
                     koleksiJala.push({ nama: tangkapan.nama, harga: tangkapan.harga, rarity: rarJala });
                     pData.tong_ikan.push(tangkapan);
