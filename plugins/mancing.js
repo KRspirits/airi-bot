@@ -50,142 +50,116 @@ const SAMPAH = [
 
 const IKAN_BIASA = [
     { nama: 'Ikan Bilis 🐟', harga: 1000, buff: 'Tiada' }, { nama: 'Ikan Tamban 🐟', harga: 2000, buff: 'Tiada' },
-    { nama: 'Siput Sedut 🐚', harga: 2000, buff: 'Tiada' }, { nama: 'Ikan Siakap 🐟', harga: 3000, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu 🐟', harga: 4000, buff: 'Tiada' }, { nama: 'Ikan Tamban Sisik 🐟', harga: 4000, buff: 'Tiada' },
-    { nama: 'Ikan Siakap Putih 🐟', harga: 5000, buff: 'Tiada' }, { nama: 'Ikan Kembung 🐟', harga: 6000, buff: 'Tiada' },
-    { nama: 'Ikan Selar Kuning 🐟', harga: 7000, buff: 'Tiada' }, { nama: 'Ikan Keli 🐟', harga: 7000, buff: 'Tiada' },
-    { nama: 'Ikan Gelama 🐟', harga: 8000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Hitam 🐟', harga: 9000, buff: 'Tiada' },
-    { nama: 'Ikan Merah Sumbo 🐟', harga: 9000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Gelama 🐟', harga: 10000, buff: 'Tiada' },
-    { nama: 'Ikan Baung 🐟', harga: 11000, buff: 'Tiada' }, { nama: 'Ikan Cencaru 🐟', harga: 11000, buff: 'Tiada' },
-    { nama: 'Ikan Kerisi 🐟', harga: 12000, buff: 'Tiada' }, { nama: 'Sotong Katak 🦑', harga: 13000, buff: 'Tiada' },
-    { nama: 'Ikan Kedera 🐟', harga: 13000, buff: 'Tiada' }, { nama: 'Ikan Merah 🐟', harga: 14000, buff: 'Tiada' },
-    { nama: 'Ketam Bakau 🦀', harga: 15000, buff: 'Tiada' }, { nama: 'Ikan Pari 🐡', harga: 15000, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu Harimau 🐟', harga: 16000, buff: 'Tiada' }, { nama: 'Ikan Belanak 🐟', harga: 17000, buff: 'Tiada' },
-    { nama: 'Ikan Siakap Batu 🐟', harga: 18000, buff: 'Tiada' }, { nama: 'Ikan Gelama Papan 🐟', harga: 18000, buff: 'Tiada' },
-    { nama: 'Ikan Merah Pucat 🐟', harga: 19000, buff: 'Tiada' }, { nama: 'Ikan Haruan 🐟', harga: 20000, buff: 'Tiada' },
-    { nama: 'Ikan Mabong 🐟', harga: 20000, buff: 'Tiada' }, { nama: 'Ikan Patin 🐟', harga: 21000, buff: 'Tiada' },
-    { nama: 'Ikan Aya / Tongkol 🐟', harga: 22000, buff: 'Tiada' }, { nama: 'Ikan Bawal Putih 🐟', harga: 22000, buff: 'Tiada' },
-    { nama: 'Ikan Tongkol Hitam 🐟', harga: 23000, buff: 'Tiada' }, { nama: 'Ikan Bawal 🐟', harga: 24000, buff: 'Tiada' },
-    { nama: 'Ikan Bawal Tambak 🐟', harga: 24000, buff: 'Tiada' }, { nama: 'Ikan Belanak Putih 🐟', harga: 25000, buff: 'Tiada' },
-    { nama: 'Ikan Tilapia Hitam 🐟', harga: 26000, buff: 'Tiada' }, { nama: 'Ikan Tenggiri 🐟', harga: 27000, buff: 'Tiada' },
-    { nama: 'Ikan Tilapia 🐟', harga: 27000, buff: 'Tiada' }, { nama: 'Ketam Nipah 🦀', harga: 28000, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu Sunoh 🐟', harga: 29000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Bara 🐟', harga: 29000, buff: 'Tiada' },
-    { nama: 'Ikan Toman Bunga 🐟', harga: 30000, buff: 'Tiada' }, { nama: 'Ikan Bujuk 🐟', harga: 31000, buff: 'Tiada' },
-    { nama: 'Ikan Kerapu Merah 🐟', harga: 31000, buff: 'Tiada' }, { nama: 'Ikan Jenahak 🐟', harga: 32000, buff: 'Tiada' },
-    { nama: 'Ikan Toman 🐟', harga: 33000, buff: 'Tiada' }, { nama: 'Ikan Alu-Alu 🐟', harga: 33000, buff: 'Tiada' },
-    { nama: 'Ikan Todak 🐟', harga: 34000, buff: 'Tiada' }, { nama: 'Ikan Pari Ketuka 🐡', harga: 35000, buff: 'Tiada' },
-    { nama: 'Sotong 🦑', harga: 36000, buff: 'Tiada' }, { nama: 'Sotong Kurita 🦑', harga: 36000, buff: 'Tiada' },
-    { nama: 'Ketam Bunga 🦀', harga: 37000, buff: 'Tiada' }, { nama: 'Udang 🦐', harga: 38000, buff: 'Tiada' },
-    { nama: 'Siput Balitong 🐚', harga: 38000, buff: 'Tiada' }, { nama: 'Kupang 🐚', harga: 39000, buff: 'Tiada' },
-    { nama: 'Ikan Bawal Emas 🐟', harga: 40000, buff: 'Tiada' }, { nama: 'Ikan Terubok Kecil 🐟', harga: 40000, buff: 'Tiada' },
-    { nama: 'Ikan Pelitup 🐟', harga: 41000, buff: 'Tiada' }, { nama: 'Ikan Sebarau 🐟', harga: 42000, buff: 'Tiada' },
-    { nama: 'Ikan Lampam 🐟', harga: 42000, buff: 'Tiada' }, { nama: 'Ikan Tembakul 🐟', harga: 43000, buff: 'Tiada' },
-    { nama: 'Ikan Kaci 🐟', harga: 44000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Kecil 🐟', harga: 44000, buff: 'Tiada' },
-    { nama: 'Ikan Pedang Kecil 🐟', harga: 45000, buff: 'Tiada' }, { nama: 'Ikan Bawal Hijau 🐟', harga: 46000, buff: 'Tiada' },
-    { nama: 'Ikan Keli Kecil 🐟', harga: 47000, buff: 'Tiada' }, { nama: 'Ikan Sembilang Kecil 🐟', harga: 47000, buff: 'Tiada' },
-    { nama: 'Ikan Parang 🐟', harga: 48000, buff: 'Tiada' }, { nama: 'Ikan Pinjal 🐟', harga: 49000, buff: 'Tiada' },
-    { nama: 'Ikan Torpedo 🐟', harga: 49000, buff: 'Tiada' }, { nama: 'Sotong Kecil 🦑', harga: 50000, buff: 'Tiada' },
+    { nama: 'Siput Sedut 🐚', harga: 3000, buff: 'Tiada' }, { nama: 'Ikan Siakap 🐟', harga: 4000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu 🐟', harga: 5000, buff: 'Tiada' }, { nama: 'Ikan Tamban Sisik 🐟', harga: 6000, buff: 'Tiada' },
+    { nama: 'Ikan Siakap Putih 🐟', harga: 7000, buff: 'Tiada' }, { nama: 'Ikan Kembung 🐟', harga: 8000, buff: 'Tiada' },
+    { nama: 'Ikan Selar Kuning 🐟', harga: 9000, buff: 'Tiada' }, { nama: 'Ikan Keli 🐟', harga: 10000, buff: 'Tiada' },
+    { nama: 'Ikan Gelama 🐟', harga: 11000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Hitam 🐟', harga: 12000, buff: 'Tiada' },
+    { nama: 'Ikan Merah Sumbo 🐟', harga: 13000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Gelama 🐟', harga: 14000, buff: 'Tiada' },
+    { nama: 'Ikan Baung 🐟', harga: 15000, buff: 'Tiada' }, { nama: 'Ikan Cencaru 🐟', harga: 16000, buff: 'Tiada' },
+    { nama: 'Ikan Kerisi 🐟', harga: 17000, buff: 'Tiada' }, { nama: 'Sotong Katak 🦑', harga: 18000, buff: 'Tiada' },
+    { nama: 'Ikan Kedera 🐟', harga: 19000, buff: 'Tiada' }, { nama: 'Ikan Merah 🐟', harga: 20000, buff: 'Tiada' },
+    { nama: 'Ketam Bakau 🦀', harga: 21000, buff: 'Tiada' }, { nama: 'Ikan Pari 🐡', harga: 22000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Harimau 🐟', harga: 23000, buff: 'Tiada' }, { nama: 'Ikan Belanak 🐟', harga: 24000, buff: 'Tiada' },
+    { nama: 'Ikan Siakap Batu 🐟', harga: 25000, buff: 'Tiada' }, { nama: 'Ikan Gelama Papan 🐟', harga: 26000, buff: 'Tiada' },
+    { nama: 'Ikan Merah Pucat 🐟', harga: 27000, buff: 'Tiada' }, { nama: 'Ikan Haruan 🐟', harga: 28000, buff: 'Tiada' },
+    { nama: 'Ikan Mabong 🐟', harga: 29000, buff: 'Tiada' }, { nama: 'Ikan Patin 🐟', harga: 30000, buff: 'Tiada' },
+    { nama: 'Ikan Aya / Tongkol 🐟', harga: 31000, buff: 'Tiada' }, { nama: 'Ikan Bawal Putih 🐟', harga: 32000, buff: 'Tiada' },
+    { nama: 'Ikan Tongkol Hitam 🐟', harga: 33000, buff: 'Tiada' }, { nama: 'Ikan Bawal 🐟', harga: 34000, buff: 'Tiada' },
+    { nama: 'Ikan Bawal Tambak 🐟', harga: 35000, buff: 'Tiada' }, { nama: 'Ikan Belanak Putih 🐟', harga: 36000, buff: 'Tiada' },
+    { nama: 'Ikan Tilapia Hitam 🐟', harga: 37000, buff: 'Tiada' }, { nama: 'Ikan Tenggiri 🐟', harga: 38000, buff: 'Tiada' },
+    { nama: 'Ikan Tilapia 🐟', harga: 39000, buff: 'Tiada' }, { nama: 'Ketam Nipah 🦀', harga: 40000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Sunoh 🐟', harga: 41000, buff: 'Tiada' }, { nama: 'Ikan Kerapu Bara 🐟', harga: 42000, buff: 'Tiada' },
+    { nama: 'Ikan Toman Bunga 🐟', harga: 43000, buff: 'Tiada' }, { nama: 'Ikan Bujuk 🐟', harga: 44000, buff: 'Tiada' },
+    { nama: 'Ikan Kerapu Merah 🐟', harga: 45000, buff: 'Tiada' }, { nama: 'Ikan Jenahak 🐟', harga: 46000, buff: 'Tiada' },
+    { nama: 'Ikan Toman 🐟', harga: 47000, buff: 'Tiada' }, { nama: 'Ikan Alu-Alu 🐟', harga: 48000, buff: 'Tiada' },
+    { nama: 'Ikan Todak 🐟', harga: 49000, buff: 'Tiada' }, { nama: 'Ikan Pari Ketuka 🐡', harga: 50000, buff: 'Tiada' },
 ];
 
 const IKAN_RARE = [
-    { nama: 'Ikan Tembakul Ratu 🐡', harga: 100000, buff: 'Tiada' }, { nama: 'Gerutu Emas 🐟', harga: 119140, buff: 'Tiada' },
-    { nama: 'Ikan Duri Bisa 🐡', harga: 138290, buff: 'Tiada' }, { nama: 'Ikan Buntal Beracun 🐡', harga: 157440, buff: 'Tiada' },
-    { nama: 'Ikan Kelah Gergasi 🐟', harga: 176590, buff: 'Tiada' }, { nama: 'Ikan Sebelah Mata 👁️', harga: 195740, buff: 'Tiada' },
-    { nama: 'Pari Hantu 🦇', harga: 214890, buff: 'Tiada' }, { nama: 'Ikan Sumpit 💦', harga: 234040, buff: 'Tiada' },
-    { nama: 'Ketam Batu Berlumut 🦀', harga: 253190, buff: 'Tiada' }, { nama: 'Kerapu Harimau 🐠', harga: 272340, buff: 'Tiada' },
-    { nama: 'Lobster Biru 🦞', harga: 291480, buff: '+2% Lulus Jenayah' }, { nama: 'Ikan Kaloi Gergasi 🐠', harga: 310630, buff: 'Tiada' },
-    { nama: 'Kerapu Harimau 🐅', harga: 329780, buff: 'Tiada' }, { nama: 'Tenggiri Biru 🐟', harga: 348930, buff: 'Tiada' },
-    { nama: 'Pari Bunga Lotus 🐡', harga: 368080, buff: 'Tiada' }, { nama: 'Udang Galah Raja 🦐', harga: 387230, buff: 'Tiada' },
-    { nama: 'Ikan Layaran 🗡️', harga: 406380, buff: 'Tiada' }, { nama: 'Kerapu Bara 🌋', harga: 425530, buff: 'Tiada' },
-    { nama: 'Belut Elektrik Hitam ⚡', harga: 444680, buff: 'Tiada' }, { nama: 'Ikan Pedang 🗡️', harga: 463830, buff: 'Tiada' },
-    { nama: 'Pari Bintang ✨', harga: 482970, buff: 'Tiada' }, { nama: 'Sotong Naga 🦑', harga: 502120, buff: 'Tiada' },
-    { nama: 'Ketam Raja Alaska 🦀', harga: 521270, buff: 'Tiada' }, { nama: 'Barakuda Ganas 🦈', harga: 540420, buff: 'Tiada' },
-    { nama: 'Ikan Terbang Berkaca 🪽', harga: 559570, buff: 'Tiada' }, { nama: 'Pari Karang Berdarah 🦇', harga: 578720, buff: '+5% Lulus Jenayah' },
-    { nama: 'Kerapu Naga 🐉', harga: 597870, buff: '+RM1,000 Gaji' }, { nama: 'Sotong Kurita Gergasi 🐙', harga: 617020, buff: '+RM1,000 Gaji Kerja' },
-    { nama: 'Ikan Gergaji 🪚', harga: 636170, buff: '+RM1,500 Gaji' }, { nama: 'Ikan Tapah Raksasa 🐟', harga: 655310, buff: '+3% Lulus Jenayah' },
-    { nama: 'Ikan Empurau 👑', harga: 674460, buff: '+RM2,500 Gaji Kerja' }, { nama: 'Sotong Vampir 🦑', harga: 693610, buff: '+4% Lulus Jenayah' },
-    { nama: 'Kelah Merah 🐟', harga: 712760, buff: '+RM1,500 Gaji' }, { nama: 'Kuda Laut Mahkota 👑', harga: 731910, buff: '+RM2,000 Gaji' },
-    { nama: 'Kura-Kura Emas 🐢', harga: 751060, buff: '-5% Peluang Kantoi' }, { nama: 'Terumbu Karang Hidup 🪸', harga: 770210, buff: '+RM3,000 Gaji' },
-    { nama: 'Ikan Kaloi Raja 🐟', harga: 789360, buff: 'Tiada' }, { nama: 'Ikan Empurau Biru 🐟', harga: 808510, buff: 'Tiada' },
-    { nama: 'Kerapu Mutiara 🐠', harga: 827660, buff: 'Tiada' }, { nama: 'Ketam Karang Emas 🦀', harga: 846800, buff: 'Tiada' },
-    { nama: 'Sotong Naga Bulan 🦑', harga: 865950, buff: 'Tiada' }, { nama: 'Pari Halimunan 🐡', harga: 885100, buff: 'Tiada' },
-    { nama: 'Belut Api 🐍', harga: 904250, buff: 'Tiada' }, { nama: 'Kuda Laut Pelangi 🐴', harga: 923400, buff: 'Tiada' },
-    { nama: 'Ikan Lumba Biru 🐬', harga: 942550, buff: 'Tiada' }, { nama: 'Penyu Karang Raja 🐢', harga: 961700, buff: 'Tiada' },
-    { nama: 'Ikan Bunga Api 🐠', harga: 980850, buff: 'Tiada' }, { nama: 'Siakap Gergasi 🐟', harga: 1000000, buff: 'Tiada' },
+    { nama: 'Ikan Tembakul Ratu 🐡', harga: 100000, buff: 'Tiada' }, { nama: 'Gerutu Emas 🐟', harga: 118000, buff: 'Tiada' },
+    { nama: 'Ikan Duri Bisa 🐡', harga: 137000, buff: 'Tiada' }, { nama: 'Ikan Buntal Beracun 🐡', harga: 155000, buff: 'Tiada' },
+    { nama: 'Ikan Kelah Gergasi 🐟', harga: 173000, buff: 'Tiada' }, { nama: 'Ikan Sebelah Mata 👁️', harga: 192000, buff: 'Tiada' },
+    { nama: 'Pari Hantu 🦇', harga: 210000, buff: 'Tiada' }, { nama: 'Ikan Sumpit 💦', harga: 229000, buff: 'Tiada' },
+    { nama: 'Ketam Batu Berlumut 🦀', harga: 247000, buff: 'Tiada' }, { nama: 'Kerapu Harimau 🐠', harga: 265000, buff: 'Tiada' },
+    { nama: 'Lobster Biru 🦞', harga: 284000, buff: '+2% Lulus Jenayah' }, { nama: 'Ikan Kaloi Gergasi 🐠', harga: 302000, buff: 'Tiada' },
+    { nama: 'Kerapu Harimau 🐅', harga: 320000, buff: 'Tiada' }, { nama: 'Tenggiri Biru 🐟', harga: 339000, buff: 'Tiada' },
+    { nama: 'Pari Bunga Lotus 🐡', harga: 357000, buff: 'Tiada' }, { nama: 'Udang Galah Raja 🦐', harga: 376000, buff: 'Tiada' },
+    { nama: 'Ikan Layaran 🗡️', harga: 394000, buff: 'Tiada' }, { nama: 'Kerapu Bara 🌋', harga: 412000, buff: 'Tiada' },
+    { nama: 'Belut Elektrik Hitam ⚡', harga: 431000, buff: 'Tiada' }, { nama: 'Ikan Pedang 🗡️', harga: 449000, buff: 'Tiada' },
+    { nama: 'Pari Bintang ✨', harga: 467000, buff: 'Tiada' }, { nama: 'Sotong Naga 🦑', harga: 486000, buff: 'Tiada' },
+    { nama: 'Ketam Raja Alaska 🦀', harga: 504000, buff: 'Tiada' }, { nama: 'Barakuda Ganas 🦈', harga: 522000, buff: 'Tiada' },
+    { nama: 'Ikan Terbang Berkaca 🪽', harga: 541000, buff: 'Tiada' }, { nama: 'Pari Karang Berdarah 🦇', harga: 559000, buff: '+5% Lulus Jenayah' },
+    { nama: 'Kerapu Naga 🐉', harga: 578000, buff: '+RM1,000 Gaji' }, { nama: 'Sotong Kurita Gergasi 🐙', harga: 596000, buff: '+RM1,000 Gaji Kerja' },
+    { nama: 'Ikan Gergaji 🪚', harga: 614000, buff: '+RM1,500 Gaji' }, { nama: 'Ikan Tapah Raksasa 🐟', harga: 633000, buff: '+3% Lulus Jenayah' },
+    { nama: 'Ikan Empurau 👑', harga: 651000, buff: '+RM2,500 Gaji Kerja' }, { nama: 'Sotong Vampir 🦑', harga: 669000, buff: '+4% Lulus Jenayah' },
+    { nama: 'Kelah Merah 🐟', harga: 688000, buff: '+RM1,500 Gaji' }, { nama: 'Kuda Laut Mahkota 👑', harga: 706000, buff: '+RM2,000 Gaji' },
+    { nama: 'Kura-Kura Emas 🐢', harga: 724000, buff: '-5% Peluang Kantoi' }, { nama: 'Terumbu Karang Hidup 🪸', harga: 743000, buff: '+RM3,000 Gaji' },
+    { nama: 'Ikan Kaloi Raja 🐟', harga: 761000, buff: 'Tiada' }, { nama: 'Ikan Empurau Biru 🐟', harga: 780000, buff: 'Tiada' },
+    { nama: 'Kerapu Mutiara 🐠', harga: 798000, buff: 'Tiada' }, { nama: 'Ketam Karang Emas 🦀', harga: 816000, buff: 'Tiada' },
+    { nama: 'Sotong Naga Bulan 🦑', harga: 835000, buff: 'Tiada' }, { nama: 'Pari Halimunan 🐡', harga: 853000, buff: 'Tiada' },
+    { nama: 'Belut Api 🐍', harga: 871000, buff: 'Tiada' }, { nama: 'Kuda Laut Pelangi 🐴', harga: 890000, buff: 'Tiada' },
+    { nama: 'Ikan Lumba Biru 🐬', harga: 908000, buff: 'Tiada' }, { nama: 'Penyu Karang Raja 🐢', harga: 927000, buff: 'Tiada' },
+    { nama: 'Ikan Bunga Api 🐠', harga: 945000, buff: 'Tiada' }, { nama: 'Siakap Gergasi 🐟', harga: 963000, buff: 'Tiada' },
+    { nama: 'Ikan Pari Kristal Biru', harga: 982000, buff: 'Tiada' }, { nama: 'Jerung Bayang Samudera', harga: 1000000, buff: 'Tiada' },
 ];
 
 const IKAN_MITOS = [
-    { nama: 'Penyu Purba Mata Ruby 🐢', harga: 1000000, buff: 'Tiada' }, { nama: 'Penyu Gergasi Purba 🐢', harga: 1290320, buff: '-10% Peluang Kantoi' },
-    { nama: 'Jerung Putih Besar 🦈', harga: 1580640, buff: '+15% Lulus Jenayah' }, { nama: 'Duyung Sesat 🧜‍♀️', harga: 1870960, buff: '+RM20,000 Gaji Kerja' },
-    { nama: 'Tapak Sulaiman Magma 🌋', harga: 2161290, buff: '+18% Lulus Jenayah' }, { nama: 'Megalodon Purba 🦖', harga: 2451610, buff: '+30% Lulus Jenayah' },
-    { nama: 'Jerung Megamulut 🦈', harga: 2741930, buff: '+RM25,000 Gaji Kerja' }, { nama: 'Jerung Tukul Besi 🦈', harga: 3032250, buff: '+22% Lulus Jenayah' },
-    { nama: 'Ikan Emas Lagenda 🐠', harga: 3322580, buff: '+20% Lulus Jenayah & Curi' }, { nama: 'Ular Laut Obsidian 🐍', harga: 3612900, buff: '+RM28,000 Gaji' },
-    { nama: 'Naga Laut Bersisik Emas 🐉', harga: 3903220, buff: 'Tiada' }, { nama: 'Ikan Paus Biru 🐋', harga: 4193540, buff: '+18% Lulus Jenayah' },
-    { nama: 'Ikan Purba Coelacanth 🐟', harga: 4483870, buff: '+25% Lulus Jenayah' }, { nama: 'Pari Manta Nilam 🦇', harga: 4774190, buff: '+35% Lulus Jenayah' },
-    { nama: 'Kraken Emas 🦑', harga: 5064510, buff: '+25% Lulus Jenayah' }, { nama: 'Naga Laut Raksasa 🐉', harga: 5354830, buff: '+RM30,000 Gaji Kerja' },
-    { nama: 'Gurita Bulan Purnama 🐙', harga: 5645160, buff: 'Tiada' }, { nama: 'Paus Orca Bintang 🐋', harga: 5935480, buff: '+RM35,000 Gaji' },
-    { nama: 'Cumi-Cumi Kosmik 🦑', harga: 6225800, buff: '+RM40,000 Gaji' }, { nama: 'Leviathan Penjaga Arus 🐲', harga: 6516120, buff: '+RM50,000 Gaji Kerja' },
-    { nama: 'Ikan Tuah Kaca Dewa 🐟', harga: 6806450, buff: 'Tiada' }, { nama: 'Raja Ketam Atlantis 🦀', harga: 7096770, buff: '+RM45,000 Gaji' },
-    { nama: 'Penyu Belimbing Berlian 🐢', harga: 7387090, buff: '-20% Peluang Kantoi' }, { nama: 'Ikan Duyung Hitam 🧜‍♀️', harga: 7677410, buff: '+RM60,000 Gaji' },
-    { nama: 'Naga Laut Api 🐉', harga: 7967740, buff: 'Tiada' }, { nama: 'Duyung Emas 🧜', harga: 8258060, buff: 'Tiada' },
-    { nama: 'Jerung Kristal 🦈', harga: 8548380, buff: 'Tiada' }, { nama: 'Gurita Bayangan 🐙', harga: 8838710, buff: 'Tiada' },
-    { nama: 'Ikan Dewa Laut 🐟', harga: 9129030, buff: 'Tiada' }, { nama: 'Penyu Abadi 🐢', harga: 9419350, buff: 'Tiada' },
-    { nama: 'Ular Laut Kaca 🐍', harga: 9709670, buff: 'Tiada' }, { nama: 'Burung Helang Laut 🦅', harga: 10000000, buff: 'Tiada' },
+    { nama: 'Penyu Purba Mata Ruby 🐢', harga: 1000000, buff: 'Tiada' }, { nama: 'Penyu Gergasi Purba 🐢', harga: 1184000, buff: '-10% Peluang Kantoi' },
+    { nama: 'Jerung Putih Besar 🦈', harga: 1367000, buff: '+15% Lulus Jenayah' }, { nama: 'Duyung Sesat 🧜‍♀️', harga: 1551000, buff: '+RM20,000 Gaji Kerja' },
+    { nama: 'Tapak Sulaiman Magma 🌋', harga: 1735000, buff: '+18% Lulus Jenayah' }, { nama: 'Megalodon Purba 🦖', harga: 1918000, buff: '+30% Lulus Jenayah' },
+    { nama: 'Jerung Megamulut 🦈', harga: 2102000, buff: '+RM25,000 Gaji Kerja' }, { nama: 'Jerung Tukul Besi 🦈', harga: 2286000, buff: '+22% Lulus Jenayah' },
+    { nama: 'Ikan Emas Lagenda 🐠', harga: 2469000, buff: '+20% Lulus Jenayah & Curi' }, { nama: 'Ular Laut Obsidian 🐍', harga: 2653000, buff: '+RM28,000 Gaji' },
+    { nama: 'Naga Laut Bersisik Emas 🐉', harga: 2837000, buff: 'Tiada' }, { nama: 'Ikan Paus Biru 🐋', harga: 3020000, buff: '+18% Lulus Jenayah' },
+    { nama: 'Ikan Purba Coelacanth 🐟', harga: 3204000, buff: '+25% Lulus Jenayah' }, { nama: 'Pari Manta Nilam 🦇', harga: 3388000, buff: '+35% Lulus Jenayah' },
+    { nama: 'Kraken Emas 🦑', harga: 3571000, buff: '+25% Lulus Jenayah' }, { nama: 'Naga Laut Raksasa 🐉', harga: 3755000, buff: '+RM30,000 Gaji Kerja' },
+    { nama: 'Gurita Bulan Purnama 🐙', harga: 3939000, buff: 'Tiada' }, { nama: 'Paus Orca Bintang 🐋', harga: 4122000, buff: '+RM35,000 Gaji' },
+    { nama: 'Cumi-Cumi Kosmik 🦑', harga: 4306000, buff: '+RM40,000 Gaji' }, { nama: 'Leviathan Penjaga Arus 🐲', harga: 4490000, buff: '+RM50,000 Gaji Kerja' },
+    { nama: 'Ikan Tuah Kaca Dewa 🐟', harga: 4673000, buff: 'Tiada' }, { nama: 'Raja Ketam Atlantis 🦀', harga: 4857000, buff: '+RM45,000 Gaji' },
+    { nama: 'Penyu Belimbing Berlian 🐢', harga: 5041000, buff: '-20% Peluang Kantoi' }, { nama: 'Ikan Duyung Hitam 🧜‍♀️', harga: 5224000, buff: '+RM60,000 Gaji' },
+    { nama: 'Naga Laut Api 🐉', harga: 5408000, buff: 'Tiada' }, { nama: 'Duyung Emas 🧜', harga: 5592000, buff: 'Tiada' },
+    { nama: 'Jerung Kristal 🦈', harga: 5776000, buff: 'Tiada' }, { nama: 'Gurita Bayangan 🐙', harga: 5959000, buff: 'Tiada' },
+    { nama: 'Ikan Dewa Laut 🐟', harga: 6143000, buff: 'Tiada' }, { nama: 'Penyu Abadi 🐢', harga: 6327000, buff: 'Tiada' },
+    { nama: 'Ular Laut Kaca 🐍', harga: 6510000, buff: 'Tiada' }, { nama: 'Burung Helang Laut 🦅', harga: 6694000, buff: 'Tiada' },
+    { nama: 'Ikan Kaca Berlapis Perak', harga: 6878000, buff: 'Tiada' }, { nama: 'Siakap Mahkota Karang', harga: 7061000, buff: 'Tiada' },
+    { nama: 'Kerapu Sisik Zamrud', harga: 7245000, buff: 'Tiada' }, { nama: 'Ikan Layar Gerhana', harga: 7429000, buff: 'Tiada' },
+    { nama: 'Tenggiri Petir Laut', harga: 7612000, buff: 'Tiada' }, { nama: 'Ikan Bulan Pasang', harga: 7796000, buff: 'Tiada' },
+    { nama: 'Barakuda Api Biru', harga: 7980000, buff: 'Tiada' }, { nama: 'Ikan Kelisa Gergasi', harga: 8163000, buff: 'Tiada' },
+    { nama: 'Ikan Gelombang Perak', harga: 8347000, buff: 'Tiada' }, { nama: 'Ikan Sirip Kristal', harga: 8531000, buff: 'Tiada' },
+    { nama: 'Ikan Bunga Karang Emas', harga: 8714000, buff: 'Tiada' }, { nama: 'Ikan Arus Pusaran', harga: 8898000, buff: 'Tiada' },
+    { nama: 'Kerapu Taring Besi', harga: 9082000, buff: 'Tiada' }, { nama: 'Ikan Layang Bintang', harga: 9265000, buff: 'Tiada' },
+    { nama: 'Ikan Mutiara Samudera', harga: 9449000, buff: 'Tiada' }, { nama: 'Ikan Tanduk Laut', harga: 9633000, buff: 'Tiada' },
+    { nama: 'Ikan Sisik Obsidian', harga: 9816000, buff: 'Tiada' }, { nama: 'Ikan Pelangi Pusar', harga: 10000000, buff: 'Tiada' },
 ];
 
 const BELI_CMD = { beli_rod: 'rod', beli_reel: 'reel', beli_umpan: 'umpan', beli_jala: 'jala', beli_akuarium: 'akuarium' };
 
 export const IKAN_LEGEND = [
-    { nama: 'Ikan Pari Kristal Biru', harga: 1000000, buff: 'Tiada' }, { nama: 'Jerung Bayang Samudera', harga: 1020200, buff: 'Tiada' },
-    { nama: 'Ikan Kaca Berlapis Perak', harga: 1040400, buff: 'Tiada' }, { nama: 'Siakap Mahkota Karang', harga: 1060610, buff: 'Tiada' },
-    { nama: 'Kerapu Sisik Zamrud', harga: 1080810, buff: 'Tiada' }, { nama: 'Ikan Layar Gerhana', harga: 1101010, buff: 'Tiada' },
-    { nama: 'Tenggiri Petir Laut', harga: 1121210, buff: 'Tiada' }, { nama: 'Ikan Bulan Pasang', harga: 1141410, buff: 'Tiada' },
-    { nama: 'Barakuda Api Biru', harga: 1161620, buff: 'Tiada' }, { nama: 'Ikan Kelisa Gergasi', harga: 1181820, buff: 'Tiada' },
-    { nama: 'Ikan Gelombang Perak', harga: 1202020, buff: 'Tiada' }, { nama: 'Ikan Sirip Kristal', harga: 1222220, buff: 'Tiada' },
-    { nama: 'Ikan Bunga Karang Emas', harga: 1242420, buff: 'Tiada' }, { nama: 'Ikan Arus Pusaran', harga: 1262630, buff: 'Tiada' },
-    { nama: 'Kerapu Taring Besi', harga: 1282830, buff: 'Tiada' }, { nama: 'Ikan Layang Bintang', harga: 1303030, buff: 'Tiada' },
-    { nama: 'Ikan Mutiara Samudera', harga: 1323230, buff: 'Tiada' }, { nama: 'Ikan Tanduk Laut', harga: 1343430, buff: 'Tiada' },
-    { nama: 'Ikan Sisik Obsidian', harga: 1363640, buff: 'Tiada' }, { nama: 'Ikan Pelangi Pusar', harga: 1383840, buff: 'Tiada' },
-    { nama: 'Ikan Kabus Biru', harga: 1404040, buff: 'Tiada' }, { nama: 'Siakap Kilat Malam', harga: 1424240, buff: 'Tiada' },
-    { nama: 'Ikan Ombak Berapi', harga: 1444440, buff: 'Tiada' }, { nama: 'Ikan Taming Sari', harga: 1464650, buff: 'Tiada' },
-    { nama: 'Ikan Paus Kecil Berkilau', harga: 1484850, buff: 'Tiada' }, { nama: 'Sotong Gerhana', harga: 1505050, buff: 'Tiada' },
-    { nama: 'Sotong Kaca Biru', harga: 1525250, buff: 'Tiada' }, { nama: 'Gurita Arus Hitam', harga: 1545450, buff: 'Tiada' },
-    { nama: 'Gurita Bintang Laut', harga: 1565660, buff: 'Tiada' }, { nama: 'Sotong Lava', harga: 1585860, buff: 'Tiada' },
-    { nama: 'Gurita Permata', harga: 1606060, buff: 'Tiada' }, { nama: 'Sotong Berlian', harga: 1626260, buff: 'Tiada' },
-    { nama: 'Gurita Ombak Perak', harga: 1646460, buff: 'Tiada' }, { nama: 'Sotong Halilintar', harga: 1666670, buff: 'Tiada' },
-    { nama: 'Gurita Kabus Ungu', harga: 1686870, buff: 'Tiada' }, { nama: 'Ketam Karang Obsidian', harga: 1707070, buff: 'Tiada' },
-    { nama: 'Ketam Mutiara Biru', harga: 1727270, buff: 'Tiada' }, { nama: 'Udang Galah Api', harga: 1747470, buff: 'Tiada' },
-    { nama: 'Udang Kristal Malam', harga: 1767680, buff: 'Tiada' }, { nama: 'Ketam Ombak Emas', harga: 1787880, buff: 'Tiada' },
-    { nama: 'Udang Bunga Karang', harga: 1808080, buff: 'Tiada' }, { nama: 'Ketam Batu Lava', harga: 1828280, buff: 'Tiada' },
-    { nama: 'Udang Pelangi Dasar', harga: 1848480, buff: 'Tiada' }, { nama: 'Ketam Gerhana', harga: 1868690, buff: 'Tiada' },
-    { nama: 'Udang Karang Sakti', harga: 1888890, buff: 'Tiada' }, { nama: 'Penyu Samudera Berbintang', harga: 1909090, buff: 'Tiada' },
-    { nama: 'Penyu Karang Lava', harga: 1929290, buff: 'Tiada' }, { nama: 'Penyu Kristal Biru', harga: 1949490, buff: 'Tiada' },
-    { nama: 'Kura-Kura Gerhana', harga: 1969700, buff: 'Tiada' }, { nama: 'Penyu Mutiara Pusar', harga: 1989900, buff: 'Tiada' },
-    { nama: 'Lumba-Lumba Kabus', harga: 2010100, buff: 'Tiada' }, { nama: 'Paus Bayang Biru', harga: 2030300, buff: 'Tiada' },
-    { nama: 'Ular Laut Halilintar', harga: 2050510, buff: 'Tiada' }, { nama: 'Belut Kristal Dasar', harga: 2070710, buff: 'Tiada' },
-    { nama: 'Kuda Laut Api', harga: 2090910, buff: 'Tiada' }, { nama: 'Karang Bercahaya Emas', harga: 2111110, buff: 'Tiada' },
-    { nama: 'Anemon Kristal Biru', harga: 2131310, buff: 'Tiada' }, { nama: 'Bunga Karang Halilintar', harga: 2151520, buff: 'Tiada' },
-    { nama: 'Karang Api Lagenda', harga: 2171720, buff: 'Tiada' }, { nama: 'Terumbu Pelangi Abadi', harga: 2191920, buff: 'Tiada' },
-    { nama: 'Anemon Gerhana', harga: 2212120, buff: 'Tiada' }, { nama: 'Karang Mutiara Malam', harga: 2232320, buff: 'Tiada' },
-    { nama: 'Lumut Laut Bercahaya', harga: 2252530, buff: 'Tiada' }, { nama: 'Rumpai Laut Perak', harga: 2272730, buff: 'Tiada' },
-    { nama: 'Karang Obsidian', harga: 2292930, buff: 'Tiada' }, { nama: 'Ikan Kunang-Kunang Laut', harga: 2313130, buff: 'Tiada' },
-    { nama: 'Ikan Lentera Dasar', harga: 2333330, buff: 'Tiada' }, { nama: 'Ikan Pendar Biru', harga: 2353540, buff: 'Tiada' },
-    { nama: 'Ikan Bintang Berkilau', harga: 2373740, buff: 'Tiada' }, { nama: 'Ikan Suluh Malam', harga: 2393940, buff: 'Tiada' },
-    { nama: 'Ikan Sinar Pasang', harga: 2414140, buff: 'Tiada' }, { nama: 'Ikan Lampu Samudera', harga: 2434340, buff: 'Tiada' },
-    { nama: 'Ikan Kilau Bulan', harga: 2454550, buff: 'Tiada' }, { nama: 'Ikan Pendar Ungu', harga: 2474750, buff: 'Tiada' },
-    { nama: 'Ikan Lentera Gerhana', harga: 2494950, buff: 'Tiada' }, { nama: 'Ikan Bara Laut', harga: 2515150, buff: 'Tiada' },
-    { nama: 'Ikan Lava Samudera', harga: 2535350, buff: 'Tiada' }, { nama: 'Ikan Api Pusaran', harga: 2555560, buff: 'Tiada' },
-    { nama: 'Ikan Merah Halilintar', harga: 2575760, buff: 'Tiada' }, { nama: 'Ikan Obor Dasar', harga: 2595960, buff: 'Tiada' },
-    { nama: 'Ikan Bara Kristal', harga: 2616160, buff: 'Tiada' }, { nama: 'Ikan Api Gerhana', harga: 2636360, buff: 'Tiada' },
-    { nama: 'Ikan Cendana Api', harga: 2656570, buff: 'Tiada' }, { nama: 'Ikan Kobaran Laut', harga: 2676770, buff: 'Tiada' },
-    { nama: 'Ikan Bara Emas', harga: 2696970, buff: 'Tiada' }, { nama: 'Ikan Hantu Dasar', harga: 2717170, buff: 'Tiada' },
-    { nama: 'Ikan Bayang Kabus', harga: 2737370, buff: 'Tiada' }, { nama: 'Ikan Roh Samudera', harga: 2757580, buff: 'Tiada' },
-    { nama: 'Ikan Kabut Abadi', harga: 2777780, buff: 'Tiada' }, { nama: 'Ikan Tengkorak Laut', harga: 2797980, buff: 'Tiada' },
-    { nama: 'Ikan Hitam Gerhana', harga: 2818180, buff: 'Tiada' }, { nama: 'Ikan Bisikan Ombak', harga: 2838380, buff: 'Tiada' },
-    { nama: 'Ikan Kabus Ungu', harga: 2858590, buff: 'Tiada' }, { nama: 'Ikan Bayu Laut', harga: 2878790, buff: 'Tiada' },
-    { nama: 'Ikan Sunyi Dasar', harga: 2898990, buff: 'Tiada' }, { nama: 'Ikan Bayang Kristal', harga: 2919190, buff: 'Tiada' },
-    { nama: 'Ikan Penjaga Dasar', harga: 2939390, buff: 'Tiada' }, { nama: 'Ikan Pembisik Karang', harga: 2959600, buff: 'Tiada' },
-    { nama: 'Ikan Pelindung Abadi', harga: 2979800, buff: 'Tiada' }, { nama: 'Ikan Kabus Biru Malam', harga: 3000000, buff: 'Tiada' },
+    { nama: 'Ikan Kabus Biru', harga: 1000000, buff: 'Tiada' }, { nama: 'Siakap Kilat Malam', harga: 1041000, buff: 'Tiada' },
+    { nama: 'Ikan Ombak Berapi', harga: 1082000, buff: 'Tiada' }, { nama: 'Ikan Taming Sari', harga: 1122000, buff: 'Tiada' },
+    { nama: 'Ikan Paus Kecil Berkilau', harga: 1163000, buff: 'Tiada' }, { nama: 'Sotong Gerhana', harga: 1204000, buff: 'Tiada' },
+    { nama: 'Sotong Kaca Biru', harga: 1245000, buff: 'Tiada' }, { nama: 'Gurita Arus Hitam', harga: 1286000, buff: 'Tiada' },
+    { nama: 'Gurita Bintang Laut', harga: 1327000, buff: 'Tiada' }, { nama: 'Sotong Lava', harga: 1367000, buff: 'Tiada' },
+    { nama: 'Gurita Permata', harga: 1408000, buff: 'Tiada' }, { nama: 'Sotong Berlian', harga: 1449000, buff: 'Tiada' },
+    { nama: 'Gurita Ombak Perak', harga: 1490000, buff: 'Tiada' }, { nama: 'Sotong Halilintar', harga: 1531000, buff: 'Tiada' },
+    { nama: 'Gurita Kabus Ungu', harga: 1571000, buff: 'Tiada' }, { nama: 'Ketam Karang Obsidian', harga: 1612000, buff: 'Tiada' },
+    { nama: 'Ketam Mutiara Biru', harga: 1653000, buff: 'Tiada' }, { nama: 'Udang Galah Api', harga: 1694000, buff: 'Tiada' },
+    { nama: 'Udang Kristal Malam', harga: 1735000, buff: 'Tiada' }, { nama: 'Ketam Ombak Emas', harga: 1776000, buff: 'Tiada' },
+    { nama: 'Udang Bunga Karang', harga: 1816000, buff: 'Tiada' }, { nama: 'Ketam Batu Lava', harga: 1857000, buff: 'Tiada' },
+    { nama: 'Udang Pelangi Dasar', harga: 1898000, buff: 'Tiada' }, { nama: 'Ketam Gerhana', harga: 1939000, buff: 'Tiada' },
+    { nama: 'Udang Karang Sakti', harga: 1980000, buff: 'Tiada' }, { nama: 'Penyu Samudera Berbintang', harga: 2020000, buff: 'Tiada' },
+    { nama: 'Penyu Karang Lava', harga: 2061000, buff: 'Tiada' }, { nama: 'Penyu Kristal Biru', harga: 2102000, buff: 'Tiada' },
+    { nama: 'Kura-Kura Gerhana', harga: 2143000, buff: 'Tiada' }, { nama: 'Penyu Mutiara Pusar', harga: 2184000, buff: 'Tiada' },
+    { nama: 'Lumba-Lumba Kabus', harga: 2224000, buff: 'Tiada' }, { nama: 'Paus Bayang Biru', harga: 2265000, buff: 'Tiada' },
+    { nama: 'Ular Laut Halilintar', harga: 2306000, buff: 'Tiada' }, { nama: 'Belut Kristal Dasar', harga: 2347000, buff: 'Tiada' },
+    { nama: 'Kuda Laut Api', harga: 2388000, buff: 'Tiada' }, { nama: 'Karang Bercahaya Emas', harga: 2429000, buff: 'Tiada' },
+    { nama: 'Anemon Kristal Biru', harga: 2469000, buff: 'Tiada' }, { nama: 'Bunga Karang Halilintar', harga: 2510000, buff: 'Tiada' },
+    { nama: 'Karang Api Lagenda', harga: 2551000, buff: 'Tiada' }, { nama: 'Terumbu Pelangi Abadi', harga: 2592000, buff: 'Tiada' },
+    { nama: 'Anemon Gerhana', harga: 2633000, buff: 'Tiada' }, { nama: 'Karang Mutiara Malam', harga: 2673000, buff: 'Tiada' },
+    { nama: 'Lumut Laut Bercahaya', harga: 2714000, buff: 'Tiada' }, { nama: 'Rumpai Laut Perak', harga: 2755000, buff: 'Tiada' },
+    { nama: 'Karang Obsidian', harga: 2796000, buff: 'Tiada' }, { nama: 'Ikan Kunang-Kunang Laut', harga: 2837000, buff: 'Tiada' },
+    { nama: 'Ikan Lentera Dasar', harga: 2878000, buff: 'Tiada' }, { nama: 'Ikan Pendar Biru', harga: 2918000, buff: 'Tiada' },
+    { nama: 'Ikan Bintang Berkilau', harga: 2959000, buff: 'Tiada' }, { nama: 'Ikan Suluh Malam', harga: 3000000, buff: 'Tiada' },
 ];
 
 export const IKAN_SECRET = [
@@ -270,6 +244,34 @@ export const IKAN_UNCOMMON = [
     { nama: 'Ikan Terubok Hijau', harga: 95000, buff: 'Tiada' }, { nama: 'Ikan Udang Pandan', harga: 96000, buff: 'Tiada' },
     { nama: 'Ketam Lumut Hijau', harga: 97000, buff: 'Tiada' }, { nama: 'Ketam Daun Zamrud', harga: 98000, buff: 'Tiada' },
     { nama: 'Sotong Pandan', harga: 99000, buff: 'Tiada' }, { nama: 'Udang Lumut Zamrud', harga: 100000, buff: 'Tiada' },
+];
+
+export const IKAN_EPIC = [
+    { nama: 'Penyu Karang Mutiara', harga: 3000000, buff: 'Tiada' }, { nama: 'Sotong Gergasi Dalam', harga: 3102000, buff: 'Tiada' },
+    { nama: 'Ketam Batu Kristal', harga: 3204000, buff: 'Tiada' }, { nama: 'Udang Karang Sutera', harga: 3306000, buff: 'Tiada' },
+    { nama: 'Kuda Laut Bulan', harga: 3408000, buff: 'Tiada' }, { nama: 'Jerung Kaca Samudera', harga: 3510000, buff: 'Tiada' },
+    { nama: 'Pari Bayang Karang', harga: 3612000, buff: 'Tiada' }, { nama: 'Gurita Lumut Batu', harga: 3714000, buff: 'Tiada' },
+    { nama: 'Ikan Kaloi Samudera', harga: 3816000, buff: 'Tiada' }, { nama: 'Duyung Karang Dewi', harga: 3918000, buff: 'Tiada' },
+    { nama: 'Siput Mutiara Dasar', harga: 4020000, buff: 'Tiada' }, { nama: 'Bintang Laut Purba', harga: 4122000, buff: 'Tiada' },
+    { nama: 'Ikan Dewa Teluk', harga: 4224000, buff: 'Tiada' }, { nama: 'Kerang Lautan Dalam', harga: 4327000, buff: 'Tiada' },
+    { nama: 'Ikan Kaca Lautan', harga: 4429000, buff: 'Tiada' }, { nama: 'Penyu Abadi Karang', harga: 4531000, buff: 'Tiada' },
+    { nama: 'Ikan Pedang Dasar', harga: 4633000, buff: 'Tiada' }, { nama: 'Sotong Batu Samudera', harga: 4735000, buff: 'Tiada' },
+    { nama: 'Ketam Karang Dewa', harga: 4837000, buff: 'Tiada' }, { nama: 'Ikan Naga Laut', harga: 4939000, buff: 'Tiada' },
+    { nama: 'Siput Karang Gemilang', harga: 5041000, buff: 'Tiada' }, { nama: 'Kuda Laut Dasar', harga: 5143000, buff: 'Tiada' },
+    { nama: 'Udang Mutiara Teluk', harga: 5245000, buff: 'Tiada' }, { nama: 'Ikan Lumba Dewa', harga: 5347000, buff: 'Tiada' },
+    { nama: 'Penyu Batu Lautan', harga: 5449000, buff: 'Tiada' }, { nama: 'Gurita Dewa Karang', harga: 5551000, buff: 'Tiada' },
+    { nama: 'Ikan Pari Karang Dewi', harga: 5653000, buff: 'Tiada' }, { nama: 'Jerung Dewa Samudera', harga: 5755000, buff: 'Tiada' },
+    { nama: 'Ketam Mutiara Dasar', harga: 5857000, buff: 'Tiada' }, { nama: 'Sotong Karang Gemilang', harga: 5959000, buff: 'Tiada' },
+    { nama: 'Ikan Cahaya Teluk', harga: 6061000, buff: 'Tiada' }, { nama: 'Bintang Laut Dewi', harga: 6163000, buff: 'Tiada' },
+    { nama: 'Kerang Dewa Lautan', harga: 6265000, buff: 'Tiada' }, { nama: 'Ikan Dewi Karang', harga: 6367000, buff: 'Tiada' },
+    { nama: 'Penyu Gemilang Dasar', harga: 6469000, buff: 'Tiada' }, { nama: 'Udang Batu Dewa', harga: 6571000, buff: 'Tiada' },
+    { nama: 'Ikan Kaca Dewa', harga: 6673000, buff: 'Tiada' }, { nama: 'Duyung Samudera Batu', harga: 6776000, buff: 'Tiada' },
+    { nama: 'Siput Kristal Teluk', harga: 6878000, buff: 'Tiada' }, { nama: 'Ikan Naga Karang', harga: 6980000, buff: 'Tiada' },
+    { nama: 'Gurita Mutiara Dewa', harga: 7082000, buff: 'Tiada' }, { nama: 'Kuda Laut Gemilang', harga: 7184000, buff: 'Tiada' },
+    { nama: 'Ketam Dewi Lautan', harga: 7286000, buff: 'Tiada' }, { nama: 'Jerung Karang Dewi', harga: 7388000, buff: 'Tiada' },
+    { nama: 'Ikan Pari Gemilang', harga: 7490000, buff: 'Tiada' }, { nama: 'Penyu Dewa Teluk', harga: 7592000, buff: 'Tiada' },
+    { nama: 'Sotong Dewi Samudera', harga: 7694000, buff: 'Tiada' }, { nama: 'Bintang Laut Gemilang', harga: 7796000, buff: 'Tiada' },
+    { nama: 'Ikan Kerang Dasar', harga: 7898000, buff: 'Tiada' }, { nama: 'Udang Samudera Dewa', harga: 8000000, buff: 'Tiada' },
 ];
 
 export default {
@@ -374,13 +376,15 @@ export default {
                 const T_SECRET = T_FOSSIL + 0.002 + luckAll * 0.02;
                 const T_MITOS = T_SECRET + 0.008 + tide + Math.min(0.01, bufMitos); // luck mythic max +1%
                 const T_LEGEND = T_MITOS + 0.03 + luckAll * 0.3;
-                const T_RARE = T_LEGEND + 0.12 + rareBuf + luckAll * 0.1;
+                const T_EPIC = T_LEGEND + 0.05 + luckAll * 0.2;
+                const T_RARE = T_EPIC + 0.12 + rareBuf + luckAll * 0.1;
                 const T_UNCOMMON = T_RARE + 0.20;
                 const T_BIASA = T_UNCOMMON + 0.44;
                 if (rng < T_FOSSIL) { rarity = 'fossil'; ikanDapat = pilih(IKAN_FOSSIL); }
                 else if (rng < T_SECRET) { rarity = 'secret'; ikanDapat = pilih(IKAN_SECRET); }
                 else if (rng < T_MITOS) { rarity = 'mitos'; ikanDapat = pilih(IKAN_MITOS); }
                 else if (rng < T_LEGEND) { rarity = 'legend'; ikanDapat = pilih(IKAN_LEGEND); }
+                else if (rng < T_EPIC) { rarity = 'epic'; ikanDapat = pilih(IKAN_EPIC); }
                 else if (rng < T_RARE) { rarity = 'rare'; ikanDapat = pilih(IKAN_RARE); }
                 else if (rng < T_UNCOMMON) { rarity = 'uncommon'; ikanDapat = pilih(IKAN_UNCOMMON); }
                 else if (rng < T_BIASA) { rarity = 'biasa'; ikanDapat = pilih(IKAN_BIASA); }
@@ -388,8 +392,8 @@ export default {
 
                 ikanDapat = { ...ikanDapat, rarity, harga: Math.round(ikanDapat.harga * penggandaMancing(user)) };
                 (pData.dex ||= {})[ikanDapat.nama] = true;
-                if (rarity === 'secret' || rarity === 'fossil') { user.stats = user.stats || {}; user.stats.season_rare = (user.stats.season_rare || 0) + 1; } // progres task season
-                beriXp(user, rarity === 'fossil' ? 150 : rarity === 'uncommon' ? 8 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
+                user.stats = user.stats || {}; user.stats['season_' + rarity] = (user.stats['season_' + rarity] || 0) + 1; user.stats.season_total = (user.stats.season_total || 0) + 1; // progres task season
+                beriXp(user, rarity === 'fossil' ? 150 : rarity === 'epic' ? 40 : rarity === 'uncommon' ? 8 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
                 pData.tong_ikan.push(ikanDapat);
                 catatSejarah(pData, ikanDapat, rarity);
                 try {
@@ -452,14 +456,14 @@ if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] 
                     const rngJala = Math.random();
                     // Drop rate Hardcore untuk Jala
                     const luckJala = luckBreakdown(pData).total / 100; // SATU nilai Luck, sama dengan memancing
-                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + luckJala * 0.02, jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + luckJala * 0.3, jRare = jLegend + 0.12 + Math.min(0.02, pData.jala.bonus_rare || 0) + (pData.rod?.buff_luck || 0) * 0.1, jUncommon = jRare + 0.20, jBiasa = jUncommon + 0.44;
+                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + luckJala * 0.02, jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + luckJala * 0.3, jEpic = jLegend + 0.05 + luckJala * 0.2, jRare = jEpic + 0.12 + Math.min(0.02, pData.jala.bonus_rare || 0) + (pData.rod?.buff_luck || 0) * 0.1, jUncommon = jRare + 0.20, jBiasa = jUncommon + 0.44;
                     let tangkapan = rngJala < jFossil ? IKAN_FOSSIL[Math.floor(Math.random() * IKAN_FOSSIL.length)] : rngJala < jSecret ? IKAN_SECRET[Math.floor(Math.random() * IKAN_SECRET.length)] :
                                     rngJala < jMitos ? IKAN_MITOS[Math.floor(Math.random() * IKAN_MITOS.length)] :
                                     rngJala < jLegend ? IKAN_LEGEND[Math.floor(Math.random() * IKAN_LEGEND.length)] :
-                                    rngJala < jRare ? IKAN_RARE[Math.floor(Math.random() * IKAN_RARE.length)] :
+                                    rngJala < jEpic ? IKAN_EPIC[Math.floor(Math.random() * IKAN_EPIC.length)] : rngJala < jRare ? IKAN_RARE[Math.floor(Math.random() * IKAN_RARE.length)] :
                                     rngJala < jUncommon ? IKAN_UNCOMMON[Math.floor(Math.random() * IKAN_UNCOMMON.length)] : rngJala < jBiasa ? IKAN_BIASA[Math.floor(Math.random() * IKAN_BIASA.length)] : SAMPAH[Math.floor(Math.random() * SAMPAH.length)];
 
-                    const rarJala = IKAN_FOSSIL.includes(tangkapan) ? 'fossil' : IKAN_SECRET.includes(tangkapan) ? 'secret' : IKAN_MITOS.includes(tangkapan) ? 'mitos' : IKAN_LEGEND.includes(tangkapan) ? 'legend' : IKAN_RARE.includes(tangkapan) ? 'rare' : IKAN_UNCOMMON.includes(tangkapan) ? 'uncommon' : SAMPAH.includes(tangkapan) ? 'sampah' : 'biasa';
+                    const rarJala = IKAN_EPIC.includes(tangkapan) ? 'epic' : IKAN_FOSSIL.includes(tangkapan) ? 'fossil' : IKAN_SECRET.includes(tangkapan) ? 'secret' : IKAN_MITOS.includes(tangkapan) ? 'mitos' : IKAN_LEGEND.includes(tangkapan) ? 'legend' : IKAN_RARE.includes(tangkapan) ? 'rare' : IKAN_UNCOMMON.includes(tangkapan) ? 'uncommon' : SAMPAH.includes(tangkapan) ? 'sampah' : 'biasa';
                     tangkapan = { ...tangkapan, rarity: rarJala, harga: Math.round(tangkapan.harga * penggandaJala(user)) };
                     koleksiJala.push({ nama: tangkapan.nama, harga: tangkapan.harga, rarity: rarJala });
                     pData.tong_ikan.push(tangkapan);

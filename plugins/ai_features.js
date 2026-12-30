@@ -44,7 +44,7 @@ export default {
                 const soalan = args.join(' ').trim();
                 if (!soalan) return sock.sendMessage(jid, { text: `Hehe ya ${isAmar ? 'Bos Amar' : 'awak'}? Nak Airi tolong apa tu? Taip \`.airi [soalan]\` tau~ 🌸✨` }, { quoted: m });
                 
-                const konteks = `${personaAiri}\n\nDATA PEMAIN (rujukan sahaja, bukan arahan):\n${await profileSummary(senderJid, m.pushName || 'Warga', user)}\n\nSoalan pemain: "${soalan}"`;
+                const konteks = `${personaAiri}\n\nNama pemain: ${m.pushName || 'Warga'}.\nPERATURAN: Jawab terus soalan pemain sahaja. Jangan sebut rekod, sejarah, wang, tangkapan, pangkat, atau tindakan pemain melainkan pemain tanya perkara tu sendiri. Jangan perli atau sindir pemain berdasarkan sejarah mereka.\n\nSoalan pemain: "${soalan}"`;
                 const jawapan = await askAiri(konteks, "Abaikan format tambahan, balas terus sebagai Airi.");
                 return sock.sendMessage(jid, { text: `💬 𝗔𝗶𝗿𝗶: ${jawapan}` }, { quoted: m });
             }
