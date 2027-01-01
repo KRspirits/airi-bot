@@ -1,5 +1,6 @@
 import { isOwner, isOwnerMsg, config } from '../config.js';
 import { standings, wipeSeason } from '../lib/season.js';
+import { umumMusimBaru, setNomorMusim } from '../lib/season.js';
 import { clearSession } from '../lib/session.js';
 import { ralatTerakhir } from '../lib/errlog.js';
 import { line } from '../lib/airi_lines.js';
@@ -145,6 +146,12 @@ export default {
                 setTimeout(() => process.exit(0), 3000); // Render restart; QR baru dijana
                 return reply('🔑 Sesi dikosongkan. Bot restart dalam 3 saat. Buka link QR di Render dan scan semula.');
             }
+            case 'set_musim': {
+                const n = parseInt(args[0]);
+                if (isNaN(n) || n < 0) return reply('❌ Nombor musim tak sah. Contoh: .set_musim 1');
+                await setNomorMusim(n);
+                return reply(`✅ Nombor musim ditetapkan ke ${n}.`);
+            }
             case 'reset_season': {
                 const sahkan = (p?.args?.[0] || '').toLowerCase() === 'ya';
                 const semua = await db.getAllUsers();
@@ -158,7 +165,7 @@ export default {
                     ? res.winners.map((w, i) => `${['🥇', '🥈', '🥉'][i]} ${w.name} (+RM ${w.gain.toLocaleString('en-US')})`)
                     : ['Tiada pemenang musim ni.'];
                 for (const g of new Set([jid, ...state.groups])) {
-                    sendCard(sock, g, null, 'panelCard', { kicker: 'MUSIM BARU', title: `MUSIM ${res.musim} BERMULA`, accent: '#fbbf24', big: 'RESET', bigLabel: 'SEMUA MULA DARI AWAL', lines: baris, footerText: 'Badge pemenang kekal. Sejarah: .sejarah_musim' }).catch(() => {});
+                    umumMusimBaru(sock, g, { lines: baris, footerText: 'Badge pemenang kekal. Sejarah: .sejarah_musim' });
                 }
                 return reply(`✅ Musim ${res.musim} bermula. ${res.users} pemain direset. Pemenang dapat badge kekal.`);
             }
