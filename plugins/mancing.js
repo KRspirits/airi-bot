@@ -317,7 +317,6 @@ export default {
                 const item = KEDAI[kategori][id];
                 if (!item) return sock.sendMessage(jid, { text: `❌ Kod nombor tak wujud dalam kedai.` }, { quoted: m });
                 const perluLv = KEDAI_LV[kategori]?.[id] || 1;
-                if (levelOf(user) < perluLv) return sock.sendMessage(jid, { text: `🔒 ${item.nama} dibuka pada level ${perluLv}. Level awak sekarang ${levelOf(user)}.` }, { quoted: m });
                 if ((user.wallet || 0) < item.harga) return sock.sendMessage(jid, { text: `❌ Duit poket tak cukup RM ${item.harga.toLocaleString()}!` }, { quoted: m });
 
                 user.wallet -= item.harga;
@@ -379,7 +378,7 @@ export default {
                 const T_SECRET = T_FOSSIL + 0.002 + luckAll * 0.02;
                 const T_MITOS = T_SECRET + 0.008 + tide + Math.min(0.01, bufMitos); // luck mythic max +1%
                 const T_LEGEND = T_MITOS + 0.03 + luckAll * 0.3 + evLegend;
-                const T_EPIC = T_LEGEND + 0.05 + luckAll * 0.2 + evEpic;
+                const T_EPIC = T_LEGEND + 0.03 + luckAll * 0.1 + evEpic;
                 const T_RARE = T_EPIC + 0.12 + rareBuf + luckAll * 0.1;
                 const T_UNCOMMON = T_RARE + 0.20;
                 const T_BIASA = T_UNCOMMON + 0.44;
@@ -396,6 +395,7 @@ export default {
                 ikanDapat = { ...ikanDapat, rarity, harga: Math.round(ikanDapat.harga * penggandaMancing(user)) };
                 (pData.dex ||= {})[ikanDapat.nama] = true;
                 user.stats = user.stats || {}; user.stats['season_' + rarity] = (user.stats['season_' + rarity] || 0) + 1; user.stats.season_total = (user.stats.season_total || 0) + 1; // progres task season
+                (rarity === 'secret' || rarity === 'fossil') && sock.sendMessage(jid, { text: `🚨 ${user.name || 'Seseorang'} baru tangkap ikan ${rarity.toUpperCase()}! Tahniah!` }).catch(() => {});
                 beriXp(user, rarity === 'fossil' ? 150 : rarity === 'epic' ? 40 : rarity === 'uncommon' ? 8 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
                 pData.tong_ikan.push(ikanDapat);
                 catatSejarah(pData, ikanDapat, rarity);
@@ -459,7 +459,7 @@ if (typeof caption === 'string') caption += '\n\n💡 Lepas ni: .jual_ikan [no] 
                     const rngJala = Math.random();
                     // Drop rate Hardcore untuk Jala
                     const luckJala = luckBreakdown(pData).total / 100; // SATU nilai Luck, sama dengan memancing
-                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + luckJala * 0.02, jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + luckJala * 0.3, jEpic = jLegend + 0.05 + luckJala * 0.2, jRare = jEpic + 0.12 + Math.min(0.02, pData.jala.bonus_rare || 0) + (pData.rod?.buff_luck || 0) * 0.1, jUncommon = jRare + 0.20, jBiasa = jUncommon + 0.44;
+                    const jFossil = 0.0005, jSecret = jFossil + 0.002 + (pData.jala.bonus_secret || 0) + luckJala * 0.02, jMitos = jSecret + 0.008 + Math.min(0.01, pData.jala.bonus_mitos || 0), jLegend = jMitos + 0.03 + (pData.jala.bonus_legend || 0) + luckJala * 0.3, jEpic = jLegend + 0.03 + luckJala * 0.1, jRare = jEpic + 0.12 + Math.min(0.02, pData.jala.bonus_rare || 0) + (pData.rod?.buff_luck || 0) * 0.1, jUncommon = jRare + 0.20, jBiasa = jUncommon + 0.44;
                     let tangkapan = rngJala < jFossil ? IKAN_FOSSIL[Math.floor(Math.random() * IKAN_FOSSIL.length)] : rngJala < jSecret ? IKAN_SECRET[Math.floor(Math.random() * IKAN_SECRET.length)] :
                                     rngJala < jMitos ? IKAN_MITOS[Math.floor(Math.random() * IKAN_MITOS.length)] :
                                     rngJala < jLegend ? IKAN_LEGEND[Math.floor(Math.random() * IKAN_LEGEND.length)] :

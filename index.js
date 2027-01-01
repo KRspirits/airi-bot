@@ -97,6 +97,10 @@ async function connect() {
         }
         
         sock.ev.on('creds.update', auth.saveCreds);
+        sock.ev.on('group-participants.update', async ({ id, participants, action }) => {
+            if (action !== 'add' || !participants?.length) return;
+            await sock.sendMessage(id, { text: `👋 Selamat datang ke *Airi's Corner*! Taip \`.menu\` untuk senarai arahan, dan \`.mula\` untuk mula main.` }).catch(() => {});
+        });
 
         // 🛟 KAWAL QR: kalau tak ada QR & tak sambung dalam 90 saat, reset sesi lama dan cuba semula
         const kawalQR = setTimeout(() => {
