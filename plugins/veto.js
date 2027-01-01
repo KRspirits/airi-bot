@@ -28,6 +28,8 @@ export const VETO_EVENTS = {
     AIRDROP_DIRAJA: { name: '🪂 Airdrop Diraja', desc: 'Setiap pemain dapat RM 10,000.' },
     MALAM_GANGSTER: { name: '🕶️ Malam Gangster', desc: 'Hasil curi kereta, scam, peras ugut & rompak kedai 1.5x. Cukai 20%.' },
     PASAR_KAMPUNG: { name: '🏪 Pasar Kampung', desc: 'Jual emas & BTC 1.5x. Cukai 10%.' },
+    HUJAN_METEOR: { name: '☄️ Hujan Meteor Laut', desc: 'Peluang ikan Legend naik dan hasil jual ikan 1.5x ganda. Cukai 10%.' },
+    MALAM_MISTIK: { name: '🌙 Malam Mistik', desc: 'Peluang ikan Epic naik dan gaji kerja 1.5x ganda. Cukai 10%.' },
 };
 export const activeGlobalEvent = null; // dikekalkan untuk keserasian import lama; guna state.event
 
@@ -161,7 +163,10 @@ export default {
                 return reply(`✅ Musim ${res.musim} bermula. ${res.users} pemain direset. Pemenang dapat badge kekal.`);
             }
             case 'bida_now': { const mula = await triggerRandomAuction(sock, jid); return mula === false ? reply('⏳ Lelongan lain masih berjalan di sini. Tunggu 60 saat, kemudian cuba lagi.') : undefined; }
-            case 'mythic': return (await mythic.trigger(sock, jid)) ? undefined : reply('Makhluk mitos masih aktif di sini.');
+            case 'mythic': {
+                const tier = ['legend', 'secret'].includes((args[0] || '').toLowerCase()) ? args[0].toLowerCase() : 'mitos';
+                return (await mythic.trigger(sock, jid, tier)) ? undefined : reply('Makhluk masih aktif di sini.');
+            }
             case 'purge': {
                 const on = (args[0] || '').toLowerCase() === 'on';
                 state.purgeUntil = on ? Date.now() + 3600e3 : 0; state.purgeEndPending = on; saveState();
