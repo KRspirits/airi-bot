@@ -133,7 +133,8 @@ export default {
                 const tinggal = (user.stats[kunci] || 0) + cdMinit(kerjaPilih, sua) * 60e3 - Date.now();
                 if (tinggal > 0) return reply(`⏳ Kerja ${kerjaPilih.nama} belum sempat. Sabar ya, tinggal ${Math.ceil(tinggal / 60e3)} minit lagi.`);
                 const { gaji: gajiAsas, tip } = kiraGaji(kerjaPilih, sua);
-                const gaji = Math.round(gajiAsas * mulUntuk(kerjaPilih.id));
+                const hujanRezeki = Math.random() < 0.10; // 🌧️ Hujan Rezeki: 10% peluang bayaran 1.5x
+                const gaji = Math.round(gajiAsas * mulUntuk(kerjaPilih.id) * (hujanRezeki ? 1.5 : 1));
                 user.wallet = (user.wallet || 0) + gaji + tip;
                 beriXp(user, 5, 'job');
                 user.stats[kunci] = Date.now();

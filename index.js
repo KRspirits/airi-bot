@@ -1,3 +1,4 @@
+import { OFF_CMD } from './lib/arahanOff.js';
 import { catatMedia } from './lib/mediaSimpan.js';
 import { usingMongo } from './lib/store.js';
 import { catatLid, resolveJid, resolveAsync } from './lib/lidmap.js';
@@ -86,6 +87,11 @@ async function connect() {
             browser: ['Airi OS', 'Safari', '2.0.0'], 
             markOnlineOnConnect: false 
         });
+        // 📊 Log memori setiap 5 minit: [MEM] supaya punca bot mati boleh dikesan dari log
+        setInterval(() => {
+            const mu = process.memoryUsage();
+            console.log(`[MEM] rss ${Math.round(mu.rss / 1048576)} MB · heap ${Math.round(mu.heapUsed / 1048576)} MB`);
+        }, 5 * 60 * 1000).unref?.();
         // Rekod setiap gambar & video yang bot hantar (untuk dipadam tengah malam)
         {
             const _hantar = sock.sendMessage.bind(sock);
@@ -198,6 +204,7 @@ async function onMessage(m) {
 
     m.cmdTeks = teks; // teks arahan sebenar (balasan nombor dah ditukar kepada arahan)
     const parsed = parseCmd(teks, config.prefix);
+    if (parsed && OFF_CMD.has(parsed.cmd)) return sock.sendMessage(jid, { text: '🔒 Black market dah ditutup. Cari duit dengan `.kerja`, `.mancing`, atau `.daily`.' }, { quoted: m });
     if (parsed) {
         console.log(`[CMD DETECTED] Mencari arahan: ".${parsed.cmd}"`);
         parsed.cmd = resolveAlias(parsed.cmd);

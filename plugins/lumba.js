@@ -1,3 +1,4 @@
+import { catatSkorRace } from '../lib/turnamen.js';
 import { adaKenderaan } from '../lib/kenderaan.js';
 const cooldownLumba = new Map();
 
@@ -97,6 +98,7 @@ export default {
         if (totalKelajuan > musuhKelajuan) {
             user.wallet += trek.ganjaran;
             user.stats.race_win = (user.stats.race_win || 0) + 1;
+            catatSkorRace(m.senderJid || m.key.participant || m.key.remoteJid, user.name).catch(() => {});
             await db.saveUser(user);
 
             const responMenang = `

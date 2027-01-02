@@ -1,17 +1,15 @@
-import { ensureP } from '../lib/fish.js';
+import { bacaRekod } from '../lib/rekod.js';
 
-// 🏆 REKOD TERBAIK: 5 ikan paling mahal dalam tong pemain.
+// 🏆 REKOD TERBAIK (top 1 seluruh bot): nama pemain + detail ikan.
 export default {
     name: 'rekod',
     alias: ['ikan_terbaik'],
     category: 'memancing',
     execute: async ({ sock, m }) => {
         const jid = m.key.remoteJid;
-        const sender = m.senderJid || m.key.participant || jid;
-        const p = ensureP(sender);
-        const senarai = [...(p.tong_ikan || [])].sort((a, b) => (Number(b.harga) || 0) - (Number(a.harga) || 0)).slice(0, 5);
-        if (!senarai.length) return sock.sendMessage(jid, { text: 'Belum ada ikan dalam tong. Taip `.mancing` untuk mula.' }, { quoted: m });
-        const baris = senarai.map((f, i) => `${i + 1}. ${f.nama} (${f.rarity || '-'}) · RM ${(Number(f.harga) || 0).toLocaleString('en-US')}`).join('\n');
-        return sock.sendMessage(jid, { text: `🏆 *REKOD TERBAIK*\n━━━━━━━━━━━━━━━━━━━━\n${baris}` }, { quoted: m });
+        const r = await bacaRekod();
+        if (!r) return sock.sendMessage(jid, { text: 'Belum ada rekod lagi. Jadi yang pertama tangkap ikan paling mahal!' }, { quoted: m });
+        const tarikh = new Date(r.t).toLocaleDateString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: 'short', year: 'numeric' });
+        return sock.sendMessage(jid, { text: `🏆 *REKOD TERTINGGI*\n━━━━━━━━━━━━━━━━━━━━\n👤 Pemain: *${r.pemain}*\n🐟 Ikan: *${r.nama}*\n⭐ Tier: ${String(r.rarity).toUpperCase()}\n💰 Harga: RM ${Number(r.harga).toLocaleString('en-US')}\n📅 Tarikh: ${tarikh}\n━━━━━━━━━━━━━━━━━━━━` }, { quoted: m });
     },
 };

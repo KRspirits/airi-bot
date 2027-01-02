@@ -52,6 +52,9 @@ export default {
         const gaji = Math.floor(Math.random() * (job.maxGaji - job.minGaji + 1)) + job.minGaji;
 
         user.wallet += gaji;
+    // 🎁 Kesan rawak: 10% peluang dapat bonus kecil (1.5x gaji hari ni)
+    const bonusRawak = Math.random() < 0.10 ? Math.round(gaji * 0.5) : 0;
+    if (bonusRawak) user.wallet += bonusRawak;
         beriXp(user, 10, 'kerja');
         await db.saveUser(user);
         cooldownKerja.set(senderId, now);
@@ -59,7 +62,7 @@ export default {
         const respon = `
 *💼 𝗣𝗘𝗡𝗝𝗔𝗡𝗔𝗔𝗡 𝗚𝗔𝗝𝗜: 𝗦𝗘𝗟𝗘𝗦𝗔𝗜*
 • 🛠️ 𝗝𝗮𝘄𝗮𝘁𝗮𝗻 : ${job.jawatan}
-• 💵 𝗨𝗽𝗮𝗵     : +RM ${gaji.toLocaleString()}
+• 💵 𝗨𝗽𝗮𝗵     : +RM ${gaji.toLocaleString()}${bonusRawak ? `\n• 🎁 𝗕𝗼𝗻𝘂𝘀    : +RM ${bonusRawak.toLocaleString()}` : ''}
 • 📝 𝗖𝗮𝘁𝗮𝘁𝗮𝗻 : ${job.cerita}
 
 💬 𝗔𝗶𝗿𝗶: "${job.roast}"`;
