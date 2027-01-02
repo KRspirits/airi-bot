@@ -410,7 +410,7 @@ export default {
                     sock.sendMessage(jid, { text: '🚨 Joran racun tu dikesan polis! Awak masuk lokap 30 minit.' }).catch(() => {});
                 }
                 cekRekod(ikanDapat, user.name, rarity).catch(() => {});
-                catatSkor(sender, user.name, ikanDapat?.harga).catch(() => {});
+                catatSkor(senderId, user.name, ikanDapat?.harga).catch(() => {});
                 (rarity === 'secret' || rarity === 'fossil') && sock.sendMessage(jid, { text: `🚨 ${user.name || 'Seseorang'} baru tangkap ikan ${rarity.toUpperCase()}! Tahniah!` }).catch(() => {});
                 beriXp(user, rarity === 'fossil' ? 150 : rarity === 'epic' ? 40 : rarity === 'uncommon' ? 8 : rarity === 'secret' ? 120 : rarity === 'mitos' ? 50 : rarity === 'legend' ? 30 : rarity === 'rare' ? 15 : 5, 'mancing');
                 pData.tong_ikan.push(ikanDapat);

@@ -10,8 +10,8 @@ const JENIS = {
 const rnd = (a, b) => Math.floor(a + Math.random() * (b - a));
 
 export default {
-    name: 'risiko',
-    alias: ['kerja_risiko'],
+    name: 'risiko_dalaman',
+    alias: [],
     category: 'kerja',
     execute: async ({ sock, m, user, db, args }) => {
         const jid = m.key.remoteJid;

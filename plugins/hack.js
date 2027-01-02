@@ -13,8 +13,8 @@ const pending = new Map();
 const rawak = n => Math.floor(Math.random() * n);
 
 export default {
-    name: 'hack',
-    alias: ['godam_bank'],
+    name: 'hack_dalaman',
+    alias: [],
     category: 'jenayah',
     execute: async ({ sock, m, user, db }) => {
         const jid = m.key.remoteJid;
@@ -39,7 +39,7 @@ export default {
 };
 
 export const jawabHack = {
-    name: 'jawab',
+    name: 'jawab_dalaman',
     alias: [],
     category: 'jenayah',
     execute: async ({ sock, m, user, db, args }) => {

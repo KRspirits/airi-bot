@@ -21,8 +21,8 @@ const rawak = ([a, b]) => Math.floor(a + Math.random() * (b - a));
 const rp = n => `RM ${Number(n).toLocaleString('en-US')}`;
 
 export default {
-    name: 'haram',
-    alias: ['kerja_haram'],
+    name: 'haram_dalaman',
+    alias: [],
     category: 'haram',
     execute: async ({ sock, m, user, db, args }) => {
         const jid = m.key.remoteJid;
@@ -56,27 +56,27 @@ export default {
 };
 
 export const bmPlugin = {
-    name: 'bm_dalaman',
+    name: 'blackmarket_dalaman',
     alias: [],
     category: 'haram',
-    execute: async ({ sock, m, user, db, args, cmd }) => {
+    // args[0]: kosong = senarai; 'jual' = jual semua stok; nombor = beli barang
+    execute: async ({ sock, m, user, db, args = [] }) => {
         const jid = m.key.remoteJid;
         const sender = m.senderJid || m.key.participant || jid;
-        if (cmd === 'jual_haram') {
+        const jam = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', hour12: false }).format(new Date())) % 24;
+        if (!(jam >= 0 && jam < 7)) return sock.sendMessage(jid, { text: '🌙 *BLACK MARKET TUTUP*\nBuka setiap hari dari *12 malam hingga 7 pagi* sahaja. Datang balik lepas tu.' }, { quoted: m });
+        const arah = String(args[0] || '').toLowerCase();
+        if (arah === 'jual') {
             const stok = Array.isArray(user.haram_stok) ? user.haram_stok : [];
-            if (!stok.length) return sock.sendMessage(jid, { text: 'Tiada barang haram untuk dijual. Cuba `.haram curi` dulu.' }, { quoted: m });
+            if (!stok.length) return sock.sendMessage(jid, { text: 'Tiada barang haram untuk dijual. Cuba `.kerja_haram curi` dulu.' }, { quoted: m });
             const jumlah = stok.reduce((x, b) => x + (Number(b.nilai) || 0), 0);
             user.wallet = (Number(user.wallet) || 0) + jumlah; user.haram_stok = [];
             await db.saveUser(user);
             return sock.sendMessage(jid, { text: `💰 Jual ${stok.length} barang haram. Dapat ${rp(jumlah)}.` }, { quoted: m });
         }
-        if (cmd === 'beli_bm_baru') {
-            const item = BM.find(b => b.no === parseInt(args[0]));
-            if (!item) return sock.sendMessage(jid, { text: '❌ Nombor barang tak wujud. Taip `.bm_baru` untuk senarai.' }, { quoted: m });
-            if (item.malam) {
-                const jam = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', hour12: false }).format(new Date())) % 24;
-                if (!(jam >= 0 && jam < 7)) return sock.sendMessage(jid, { text: '🌙 Kit Hack cuma dijual dari 12 malam hingga 7 pagi. Datang balik lepas tu!' }, { quoted: m });
-            }
+        if (arah && /^\d+$/.test(arah)) {
+            const item = BM.find(b => b.no === parseInt(arah));
+            if (!item) return sock.sendMessage(jid, { text: '❌ Nombor barang tak wujud. Taip `.blackmarket` untuk senarai.' }, { quoted: m });
             if ((Number(user.wallet) || 0) < item.harga) return sock.sendMessage(jid, { text: `❌ Wallet tak cukup. Perlu ${rp(item.harga)}.` }, { quoted: m });
             user.wallet -= item.harga;
             if (item.no === 5) cooldownHaram.delete(sender);
@@ -87,6 +87,6 @@ export const bmPlugin = {
             return sock.sendMessage(jid, { text: `🕶️ Beli *${item.nama}* dengan ${rp(item.harga)}.\n${item.ket}` }, { quoted: m });
         }
         const senarai = BM.map(b => `${b.no}. ${b.nama} — ${rp(b.harga)}\n   _${b.ket}_`).join('\n');
-        return sock.sendMessage(jid, { text: `🕶️ *BLACK MARKET*\n━━━━━━━━━━━━━━━━━━━━\n${senarai}\n━━━━━━━━━━━━━━━━━━━━\nBeli: \`.beli_bm_baru <no>\`` }, { quoted: m });
+        return sock.sendMessage(jid, { text: `🕶️ *BLACK MARKET*\n━━━━━━━━━━━━━━━━━━━━\n${senarai}\n━━━━━━━━━━━━━━━━━━━━\nBeli: \`.blackmarket 1\`\nJual stok: \`.blackmarket jual\`` }, { quoted: m });
     },
 };
